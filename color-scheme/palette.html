@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experience color scheme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F1EA;--paper-dim:#E9E4D8;--ink:#13233F;--ink-soft:#4A5468}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:48px 32px}
+.meta-row{font:11px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:12px}
+h1{font:800 clamp(56px,10vw,140px)/.85 Syne,sans-serif;letter-spacing:-.04em;margin:32px 0 16px}
+.lede{max-width:62ch;color:var(--ink-soft)}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);height:72px;margin:40px 0;border:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.chap{border-top:1px solid var(--ink)}
+.swatch{background:var(--c);color:var(--on);height:160px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.num{font:11px "JetBrains Mono",monospace;letter-spacing:.16em}.nm{font:800 28px/1 Syne,sans-serif;letter-spacing:-.02em}
+.src{font:11px/1.4 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px}
+.why{margin:0 0 8px;color:var(--ink-soft)}.hex{font:12px "JetBrains Mono",monospace;margin:0}
+.base{display:flex;gap:0;margin-top:56px;border:1px solid var(--ink)}.base div{flex:1;padding:16px;font:12px "JetBrains Mono",monospace}
+.demo{margin-top:56px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:0;border:1px solid var(--ink)}
+.demo>div{padding:24px;min-height:200px}
+</style></head><body><div class="wrap">
+<div class="meta-row"><span>00 / 08 · Color scheme</span><span>Arnav Palawat · 2026</span></div>
+<h1>Eight chapters,<br>eight colors.</h1>
+<p class="lede">A paper-and-ink base in Urbana navy, with one color per experience. Each color has a fill, a text-safe deep variant for small type on paper (4.5:1 or better), and an "on" color for text placed on the fill.</p>
+<div class="strip"><div style="background:#2B5BFF"></div><div style="background:#1E7A4F"></div><div style="background:#FF4F8B"></div><div style="background:#6A3DF0"></div><div style="background:#F2B705"></div><div style="background:#E2561F"></div><div style="background:#9ED13B"></div><div style="background:#0F4D36"></div></div>
+<div class="grid">
+<article class="chap" style="--c:#2B5BFF;--on:#F4F1EA;--deep:#2B5BFF">
+  <div class="swatch"><span class="num">01</span><span class="nm">Cumulus Sky</span></div>
+  <div class="meta"><p class="src">Cumulus Labs (YC W26) · SWE intern</p><p class="why">GPU partitioning, VLM inference, a cloud-native startup: a clear, electric sky blue.</p>
+  <p class="hex"><b>#2B5BFF</b> fill · <span style="color:#2B5BFF">#2B5BFF</span> text · on #F4F1EA</p></div>
+</article>
+<article class="chap" style="--c:#1E7A4F;--on:#F4F1EA;--deep:#1E7A4F">
+  <div class="swatch"><span class="num">02</span><span class="nm">Ledger Green</span></div>
+  <div class="meta"><p class="src">Third & Jefferson · PE analyst</p><p class="why">Diligence models, EBITDA, deal pipelines: the green of a ledger and money in a spreadsheet.</p>
+  <p class="hex"><b>#1E7A4F</b> fill · <span style="color:#1E7A4F">#1E7A4F</span> text · on #F4F1EA</p></div>
+</article>
+<article class="chap" style="--c:#FF4F8B;--on:#13233F;--deep:#D9004A">
+  <div class="swatch"><span class="num">03</span><span class="nm">Storefront Pink</span></div>
+  <div class="meta"><p class="src">Side hustles · sole proprietor</p><p class="why">Paid social, 4M+ impressions, e-commerce storefronts: a loud, scroll-stopping pink.</p>
+  <p class="hex"><b>#FF4F8B</b> fill · <span style="color:#D9004A">#D9004A</span> text · on #13233F</p></div>
+</article>
+<article class="chap" style="--c:#6A3DF0;--on:#F4F1EA;--deep:#6A3DF0">
+  <div class="swatch"><span class="num">04</span><span class="nm">Waveform Violet</span></div>
+  <div class="meta"><p class="src">HeadOn · ML researcher</p><p class="why">Whisper audio, RAG, research papers: the violet of a spectrogram.</p>
+  <p class="hex"><b>#6A3DF0</b> fill · <span style="color:#6A3DF0">#6A3DF0</span> text · on #F4F1EA</p></div>
+</article>
+<article class="chap" style="--c:#F2B705;--on:#13233F;--deep:#896803">
+  <div class="swatch"><span class="num">05</span><span class="nm">Podium Gold</span></div>
+  <div class="meta"><p class="src">HackPrinceton · 1st and 2nd place</p><p class="why">Restock, two podium finishes, a live restaurant pilot: first-place gold.</p>
+  <p class="hex"><b>#F2B705</b> fill · <span style="color:#896803">#896803</span> text · on #13233F</p></div>
+</article>
+<article class="chap" style="--c:#E2561F;--on:#13233F;--deep:#BB4618">
+  <div class="swatch"><span class="num">06</span><span class="nm">Prairie Orange</span></div>
+  <div class="meta"><p class="src">Illinois Business Consulting · UIUC</p><p class="why">Champaign, the Illini, GTM strategy: warm prairie orange that pairs with the navy ink.</p>
+  <p class="hex"><b>#E2561F</b> fill · <span style="color:#BB4618">#BB4618</span> text · on #13233F</p></div>
+</article>
+<article class="chap" style="--c:#9ED13B;--on:#13233F;--deep:#57761C">
+  <div class="swatch"><span class="num">07</span><span class="nm">Ticker Lime</span></div>
+  <div class="meta"><p class="src">Westford Academy Investment Club · president</p><p class="why">Stock pitches, 15 to 100+ members: a green-up-day ticker lime.</p>
+  <p class="hex"><b>#9ED13B</b> fill · <span style="color:#57761C">#57761C</span> text · on #13233F</p></div>
+</article>
+<article class="chap" style="--c:#0F4D36;--on:#F4F1EA;--deep:#0F4D36">
+  <div class="swatch"><span class="num">08</span><span class="nm">Felt Green</span></div>
+  <div class="meta"><p class="src">Interests · poker, Catan, running, golf</p><p class="why">Poker felt and golf greens: a deep green for a dark background or the footer.</p>
+  <p class="hex"><b>#0F4D36</b> fill · <span style="color:#0F4D36">#0F4D36</span> text · on #F4F1EA</p></div>
+</article></div>
+<div class="base">
+<div style="background:#F4F1EA;color:#13233F">paper #F4F1EA</div><div style="background:#E9E4D8;color:#13233F">paper-dim #E9E4D8</div>
+<div style="background:#13233F;color:#F4F1EA">ink #13233F</div><div style="background:#4A5468;color:#F4F1EA">ink-soft #4A5468</div>
+<div style="background:#0B1322;color:#E9E4D8">night #0B1322</div></div>
+<div class="demo">
+<div style="background:#2B5BFF;color:#F4F1EA"><div class="num">01 · WORK</div><div class="nm" style="font-size:44px;margin-top:40px">GPU inference,<br>50% faster.</div></div>
+<div style="background:#F2B705;color:#13233F"><div class="num">05 · HACKS</div><div class="nm" style="font-size:64px;margin-top:40px">1st</div></div>
+<div style="background:#0F4D36;color:#E9E4D8"><div class="num">08 · PLAY</div><p style="margin-top:40px">Poker, Catan, pick-up soccer, endurance running.</p></div>
+</div></div></body></html>

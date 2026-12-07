@@ -1,0 +1,52 @@
+:root {
+  /* base: Urbana navy ink on ledger paper */
+  --paper: #F4F1EA;
+  --paper-dim: #E9E4D8;
+  --ink: #13233F;
+  --ink-soft: #4A5468;
+  --rule: 1px solid var(--ink);
+
+  /* Cumulus Labs (YC W26) · SWE intern */
+  --cumulus: #2B5BFF;        /* block / fill */
+  --cumulus-on: #F4F1EA;     /* text on a cumulus block (4.6:1) */
+  --cumulus-text: #2B5BFF;   /* cumulus as text on paper (4.6:1) */
+  /* Third & Jefferson · PE analyst */
+  --ledger: #1E7A4F;        /* block / fill */
+  --ledger-on: #F4F1EA;     /* text on a ledger block (4.7:1) */
+  --ledger-text: #1E7A4F;   /* ledger as text on paper (4.7:1) */
+  /* Side hustles · sole proprietor */
+  --hustle: #FF4F8B;        /* block / fill */
+  --hustle-on: #13233F;     /* text on a hustle block (5.0:1) */
+  --hustle-text: #D9004A;   /* hustle as text on paper (4.6:1) */
+  /* HeadOn · ML researcher */
+  --headon: #6A3DF0;        /* block / fill */
+  --headon-on: #F4F1EA;     /* text on a headon block (5.3:1) */
+  --headon-text: #6A3DF0;   /* headon as text on paper (5.3:1) */
+  /* HackPrinceton · 1st and 2nd place */
+  --podium: #F2B705;        /* block / fill */
+  --podium-on: #13233F;     /* text on a podium block (8.6:1) */
+  --podium-text: #896803;   /* podium as text on paper (4.6:1) */
+  /* Illinois Business Consulting · UIUC */
+  --prairie: #E2561F;        /* block / fill */
+  --prairie-on: #13233F;     /* text on a prairie block (4.2:1) */
+  --prairie-text: #BB4618;   /* prairie as text on paper (4.7:1) */
+  /* Westford Academy Investment Club · president */
+  --ticker: #9ED13B;        /* block / fill */
+  --ticker-on: #13233F;     /* text on a ticker block (8.7:1) */
+  --ticker-text: #57761C;   /* ticker as text on paper (4.6:1) */
+  /* Interests · poker, Catan, running, golf */
+  --felt: #0F4D36;        /* block / fill */
+  --felt-on: #F4F1EA;     /* text on a felt block (8.7:1) */
+  --felt-text: #0F4D36;   /* felt as text on paper (8.7:1) */
+}
+
+/* dark mode: same chapters on navy night */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0B1322;
+    --paper-dim: #14203A;
+    --ink: #E9E4D8;
+    --ink-soft: #A7AEBD;
+    --rule: 1px solid #2A3A5C;
+  }
+}
