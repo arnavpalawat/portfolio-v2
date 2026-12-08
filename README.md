@@ -29,7 +29,7 @@ Then open http://localhost:8765. Links like `#trading` or `#about` jump straight
 - `site/index.html`: the cover (hex board, intro animation, cursor hover field) and the chapter content.
 - `site/tour.js`: the scroll camera. Tuning constants (segment lengths, easing, zoom) are at the top.
 - `site/tour.css`: styles that only apply while the tour is running.
-- `site/favicon.svg`: the site icon, a Catan-style hex tile in the six chapter colours with a red 8 number token.
+- `site/favicon.svg`: the site icon, a Catan-style hex tile in the six chapter colours around a cream token.
 - `color-scheme/`: the palette as CSS tokens, with a preview page.
 - `mockups/`: screen recordings of earlier versions.
 - `ITERATIONS.md`: what changed in each version and why.
