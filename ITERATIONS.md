@@ -22,3 +22,11 @@ Feedback: hover should be purely aesthetic; move from Figma to a Claude artifact
 ## v5 — HTML cover (Claude artifact)
 Migrated to a single HTML page: same board, purely visual cursor field (lift, spin, glow trail, light), click ripples.
 Published as a private Claude artifact.
+Feedback: hover is right. Now make scrolling zoom into each color, show that section, zoom out to the next.
+
+## v6 — Scroll camera tour
+Six sectors in tour order: Cumulus, Third & Jefferson, HeadOn, HackPrinceton, Trading, Interests. Faster intro (~1.35s).
+Caption: Finance, Computer Science + Philosophy, University of Illinois Urbana-Champaign.
+Scrolling zooms the camera into one tile per sector until its color fills the screen, shows that chapter, then zooms out
+to the next; the tour ends by diving into the cream core, which becomes About + Contact (~10 screens in all).
+Progress hexes, deep links, a "Skip the tour" link; reduced motion falls back to stacked sections.

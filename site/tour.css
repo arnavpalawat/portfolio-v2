@@ -1,0 +1,96 @@
+/* tour.css: the scroll-driven hex camera tour.
+   Everything except the skip link and progress dots applies only under html.tour-on,
+   which tour.js adds after it has measured and built the timeline. Without it
+   (no JS, reduced motion, auto-height iframe) the chapters stay as stacked bands. */
+
+/* Skip link: visually hidden until focused */
+.tour-skip {
+  position: fixed; top: 10px; left: 10px; z-index: 10;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--cream, #F3F0E8); color: var(--night, #0D0F14);
+  font-weight: 500; font-size: 15px;
+  transform: translateY(-160%);
+}
+.tour-skip:focus, .tour-skip:focus-visible {
+  transform: none; outline: 2px solid var(--gold, #F2B705); outline-offset: 2px;
+}
+
+html.tour-on { overflow-anchor: none; overscroll-behavior-y: none; }
+
+/* The cover becomes the full-viewport sticky stage for the whole tour */
+html.tour-on #cover {
+  position: sticky; top: 0; z-index: 0;
+  height: 100vh; height: 100lvh;
+}
+html.tour-on #camera { will-change: transform; }
+html.tour-on #stage .hex.empty { vector-effect: non-scaling-stroke; }
+
+/* Cover chrome (caption, scroll pill, scrims) leaves once the camera moves */
+html.tour-on #cover .bottom,
+html.tour-on #cover::before,
+html.tour-on #cover::after { transition: opacity .35s ease; }
+html.tour-moving #cover .bottom,
+html.tour-moving #cover::before,
+html.tour-moving #cover::after { opacity: 0; pointer-events: none; }
+html.tour-moving #stage { pointer-events: none; }
+html.tour-covered #stage { visibility: hidden; } /* fully under the wash: skip painting */
+
+/* Solid sector colour over the zoomed tile (colour and opacity set by JS) */
+.tour-wash {
+  position: absolute; inset: 0; z-index: 1;
+  opacity: 0; pointer-events: none; will-change: opacity;
+}
+
+/* Chapters: fixed overlay panels, still in DOM order for screen readers and Tab.
+   Hidden with opacity only (never display/visibility) so focus can reach them. */
+html.tour-on .chapter {
+  position: fixed; top: 0; left: 0; right: 0; bottom: auto; z-index: 2;
+  margin: 0; height: 100vh; height: 100svh; min-height: 0; max-height: none;
+  overflow-y: auto; overscroll-behavior: auto;
+  background: transparent; color: var(--ink);
+  opacity: 0; pointer-events: none;
+  will-change: opacity, translate;
+}
+html.tour-on .chapter.is-live { pointer-events: auto; }
+
+/* Scroll length for the tour (height set by JS) */
+.tour-track { display: block; pointer-events: none; }
+
+/* The core section scrolls up over the cream-filled stage */
+html.tour-on .core {
+  position: relative; z-index: 2;
+  background: var(--cream, #F3F0E8);
+  min-height: 100vh; min-height: 100svh;
+}
+
+/* Far jumps: quick dip to dark instead of flying through sectors */
+html.tour-on main { transition: opacity .16s ease; }
+html.tour-dip main { opacity: 0; }
+
+/* Wordmark follows the chapter's ink so it stays readable on gold, lime, cream */
+html.tour-on .top .mark { color: var(--tour-ink); /* unset = invalid = inherits */ transition: color .3s ease; }
+html.tour-on .top .mark svg polygon { fill: currentColor; }
+
+/* Progress: 6 chapter hexes + the cream core, bottom-right */
+.tour-progress {
+  position: fixed; right: var(--pad, 24px); bottom: var(--pad, 24px); z-index: 4;
+  display: flex; align-items: center; gap: 0;
+  padding: 3px 6px; border-radius: 999px;
+  background: rgba(13, 15, 20, .6);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(243, 240, 232, .12);
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+html.tour-moving .tour-progress { opacity: 1; pointer-events: auto; }
+.tour-progress a {
+  display: grid; place-items: center; width: 24px; height: 26px; border-radius: 6px;
+}
+.tour-progress svg { width: 11px; height: 12.5px; display: block; overflow: visible; }
+.tour-progress polygon {
+  fill: transparent; stroke: var(--hc); stroke-width: 1.6;
+  transition: fill .2s ease, transform .2s ease;
+  transform-box: fill-box; transform-origin: center;
+}
+.tour-progress a:hover polygon { fill: var(--hc); fill-opacity: .55; }
+.tour-progress a[aria-current] polygon { fill: var(--hc); fill-opacity: 1; transform: scale(1.25); }
+.tour-progress a:focus-visible { outline: 2px solid var(--cream, #F3F0E8); outline-offset: 1px; }

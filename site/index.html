@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arnav Palawat</title>
-<meta name="claude:search" content="A dark landing page for a personal portfolio. A huge board of colored hexagon tiles, like a board-game map, fills the screen and bleeds off its edges. The tiles animate in sector by sector, a gentle ripple travels across them, and they lift, glow and spin in response to the cursor.">
+<meta name="claude:search" content="A dark one-page personal portfolio. A huge board of colored hexagon tiles, like a board-game map, fills the first screen; it is split into six colored wedges that animate in one by one, ripple gently and lift, glow and spin under the cursor. Below it, six full-width colored bands each describe one chapter (three jobs, a hackathon win, a trading side project and hobbies), followed by a cream About section with contact links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Instrument+Sans:wght@400;500&display=swap">
@@ -76,7 +76,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+    .rise { animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   }
   /* scrims keep text readable where the board runs under it */
@@ -84,16 +84,43 @@
   #cover::before { top: 0; height: 160px; background: linear-gradient(#0D0F14cc, #0D0F1400); }
   #cover::after { bottom: 0; height: 240px; background: linear-gradient(#0D0F1400, #0D0F14e6); }
   @media (min-width: 600px) { #cover::before { height: 120px; } #cover::after { height: 180px; background: linear-gradient(90deg, #0D0F14d9, #0D0F1400 45%); } }
+
+  /* Chapters: plain stacked bands (what no-JS and reduced-motion visitors see).
+     The tour script owns any pinned/zoom behaviour via html.tour-on. */
+  .chapter, .core {
+    min-height: 80vh; min-height: 80svh;
+    display: flex; align-items: center;
+    padding: calc(var(--pad) + 96px) var(--pad) calc(var(--pad) + 48px);
+    background: var(--c); color: var(--ink);
+  }
+  .chapter__body, .core__body { width: 100%; max-width: 680px; }
+  .chapter h2, .core h2 {
+    margin: 0; font-family: "Instrument Sans", system-ui, sans-serif; font-weight: 500;
+    font-size: clamp(36px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em;
+  }
+  .chapter .meta { margin: 14px 0 0; font-size: 15px; font-weight: 500; opacity: .78; }
+  .chapter .lede, .core .lede { margin: 18px 0 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; font-weight: 500; }
+  .fig-num {
+    margin: 28px 0 0; font-family: "Doto", ui-monospace, monospace; font-weight: 900;
+    font-size: clamp(48px, 9vw, 120px); line-height: .95; letter-spacing: -0.02em;
+  }
+  .chapter .spark { display: block; margin-top: 28px; width: min(100%, 420px); height: auto; }
+  .core { --c: #F3F0E8; --ink: #0D0F14; }
+  .core h3 { margin: 40px 0 0; font-size: 15px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+  .contact-links { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 18px; font-weight: 500; }
+  .contact-links a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .contact-links a:hover, .contact-links a:focus-visible { text-decoration-thickness: 2px; }
 </style>
+<link rel="stylesheet" href="tour.css">
 </head>
 <body>
 <header class="top">
-  <h1 class="mark rise" style="--d:.2s">
+  <h1 class="mark rise" style="--d:.1s">
     <svg viewBox="0 0 18 20" aria-hidden="true"><polygon points="9,0 17.66,5 17.66,15 9,20 0.34,15 0.34,5" fill="#F3F0E8"/></svg>
     arnav palawat
   </h1>
-  <nav class="pill rise" style="--d:.35s" aria-label="Primary">
-    <a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <nav class="pill rise" style="--d:.15s" aria-label="Primary">
+    <a href="#cumulus">Work</a><a href="#hackprinceton">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -115,14 +142,86 @@
     </svg>
 
     <div class="bottom">
-      <div class="caption rise" style="--d:1.6s">
-        <p class="field">Finance + Computer Science</p>
-        <p class="school">University of Illinois, Class of 2030</p>
+      <div class="caption rise" style="--d:.8s">
+        <p class="field">Finance, Computer Science + Philosophy</p>
+        <p class="school">University of Illinois Urbana-Champaign</p>
       </div>
-      <a class="pill scroll rise" style="--d:1.8s" href="#work">
+      <a class="pill scroll rise" style="--d:.9s" href="#cumulus">
         <svg viewBox="0 0 18 20" aria-hidden="true"><polygon points="9,0 17.66,5 17.66,15 9,20 0.34,15 0.34,5" fill="#F2B705"/></svg>
         Scroll
       </a>
+    </div>
+  </section>
+
+  <section class="chapter" id="cumulus" data-sector="0" style="--c:#2B5BFF;--ink:#F3F0E8" aria-labelledby="cumulus-h">
+    <div class="chapter__body">
+      <h2 id="cumulus-h">Cumulus Labs</h2>
+      <p class="meta">Software engineering intern · YC W26 · Dec 2025 – Apr 2026</p>
+      <p class="lede">Tuned how AI models share GPUs so video analysis ran twice as fast, and built a shoplifting detector that led to a retail pilot.</p>
+      <p class="fig-num">2× faster</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="third-jefferson" data-sector="1" style="--c:#1E7A4F;--ink:#F3F0E8" aria-labelledby="third-jefferson-h">
+    <div class="chapter__body">
+      <h2 id="third-jefferson-h">Third &amp; Jefferson</h2>
+      <p class="meta">Private equity analyst · Sep 2024 – Nov 2025</p>
+      <p class="lede">Researched companies before they were bought and built models of healthcare demand across New York, New Jersey and DC.</p>
+      <p class="fig-num">150 companies screened</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="headon" data-sector="2" style="--c:#6A3DF0;--ink:#F3F0E8" aria-labelledby="headon-h">
+    <div class="chapter__body">
+      <h2 id="headon-h">HeadOn</h2>
+      <p class="meta">Machine learning researcher · Jun 2024 – Aug 2025</p>
+      <p class="lede">Built a system that checks AI transcripts against the original audio, cutting made-up answers by a quarter.</p>
+      <p class="fig-num">25% fewer errors</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="hackprinceton" data-sector="3" style="--c:#F2B705;--ink:#0D0F14" aria-labelledby="hackprinceton-h">
+    <div class="chapter__body">
+      <h2 id="hackprinceton-h">HackPrinceton</h2>
+      <p class="meta">1st place (Peri) · 2nd place (Photon) · Nov 2026</p>
+      <p class="lede">Built Restock, a camera system that counts a restaurant's stock, and tested it live in a real kitchen.</p>
+      <p class="fig-num">1st place</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="trading" data-sector="4" style="--c:#9ED13B;--ink:#0D0F14" aria-labelledby="trading-h">
+    <div class="chapter__body">
+      <h2 id="trading-h">Trading algorithms</h2>
+      <p class="meta">Personal project</p>
+      <p class="lede">Writing and testing my own trading strategies.</p>
+      <svg class="spark" viewBox="0 0 420 120" aria-hidden="true" focusable="false">
+        <line x1="0" y1="119" x2="420" y2="119" stroke="#0D0F14" stroke-opacity=".25" stroke-width="2"/>
+        <polyline fill="none" stroke="#0D0F14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"
+          points="4,96 40,88 72,100 104,74 136,82 168,60 200,70 232,48 264,58 296,36 328,44 360,22 392,30 416,12"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="chapter" id="interests" data-sector="5" style="--c:#FF4F8B;--ink:#0D0F14" aria-labelledby="interests-h">
+    <div class="chapter__body">
+      <h2 id="interests-h">Off the clock</h2>
+      <p class="meta">Interests</p>
+      <p class="lede">Poker, Catan, pick-up soccer, endurance running and swimming, and golf.</p>
+    </div>
+  </section>
+
+  <section class="core" id="about" data-core aria-labelledby="about-h">
+    <div class="core__body">
+      <h2 id="about-h">About</h2>
+      <p class="lede">I study finance, computer science and philosophy at the University of Illinois Urbana-Champaign. I like building things that ship.</p>
+      <div id="contact">
+        <h3>Contact</h3>
+        <ul class="contact-links">
+          <li><a href="mailto:arnavpalawat@gmail.com">arnavpalawat@gmail.com</a></li>
+          <li><a href="https://github.com/arnavpalawat">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/arnavpalawat">LinkedIn</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -130,8 +229,13 @@
 <script>
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const S3 = Math.sqrt(3), R = 62, HR = 57, N = 7;
-  const COLORS = ['#2B5BFF', '#1E7A4F', '#FF4F8B', '#6A3DF0', '#F2B705', '#E2561F', '#9ED13B', '#0F4D36'];
+  const S3 = Math.sqrt(3), R = 62, HR = 57, N = 7, CENTER = [990, 470];
+  // Six chapter wedges, clockwise on screen, in chapter order.
+  const COLORS = ['#2B5BFF', '#1E7A4F', '#6A3DF0', '#F2B705', '#9ED13B', '#FF4F8B'];
+  const NSEC = COLORS.length;
+  // Wedge boundaries sit at -105deg + k*60deg (screen angle, clockwise from +x).
+  // The offset keeps every cell centre at least ~1.1deg off a boundary.
+  const SEC_START = -105;
   const CREAM = '#F3F0E8';
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const RGB = COLORS.map(rgb), CR = rgb(CREAM);
@@ -139,6 +243,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const stage = document.getElementById('stage');
+  const camera = document.getElementById('camera');
   const board = document.getElementById('board');
   const light = document.getElementById('light');
   const lightStop = document.getElementById('light-stop');
@@ -177,6 +282,11 @@
     }
     return s.trim();
   };
+  const sectorOf = (x, y) => {
+    const deg = Math.atan2(y, x) * 180 / Math.PI;       // SVG y points down, so + is clockwise on screen
+    const d = ((deg - SEC_START) % 360 + 360) % 360;
+    return Math.floor(d / 60) % NSEC;
+  };
 
   const rnd = mulberry32(4242);
   const cells = [], byKey = new Map();
@@ -189,15 +299,16 @@
       const el = document.createElementNS(NS, 'polygon');
       el.setAttribute('points', pts(x, y));
       el.dataset.q = q; el.dataset.r = r; el.dataset.ring = ring;
-      const c = { el, q, r, ring, x, y, sec: 0, kind: 'tile', base: 1, lift: 0, glow: 0, spin0: -1, tf: '', st: '' };
+      const c = { el, q, r, ring, x, y, sec: -1, kind: 'tile', base: 1, lift: 0, glow: 0, spin0: -1, tf: '', st: '' };
       if (ring === 0) {
         c.kind = 'core';
+        el.dataset.sector = '-1';
         el.setAttribute('class', 'hex core');
         el.setAttribute('fill', CREAM);
         core = c;
       } else {
-        const ang = (Math.atan2(y, x) + Math.PI) / (2 * Math.PI);
-        c.sec = Math.floor(ang * 8) % 8;
+        c.sec = sectorOf(x, y);
+        el.dataset.sector = c.sec;
         if (rnd() < 0.08 + ring * 0.03) {
           c.kind = 'empty';
           el.setAttribute('class', 'hex empty');
@@ -220,22 +331,53 @@
   }
   board.appendChild(core.el);
 
-  if (reduce) return; // static final state only
+  // Public API for the scroll tour (site/tour.js).
+  let introDone = false, paused = false;
+  const introCbs = [];
+  let intro = [];
+  let pauseImpl = () => {}, resumeImpl = () => {};
+  const finishIntro = () => {
+    if (introDone) return;
+    introDone = true;
+    Cover.introDone = true;
+    introCbs.splice(0).forEach(cb => { try { cb(); } catch (e) { setTimeout(() => { throw e; }); } });
+  };
+  const Cover = window.Cover = {
+    geometry: {
+      R, HR, N, center: CENTER.slice(),
+      cells: cells.map(c => ({ q: c.q, r: c.r, ring: c.ring, sector: c.sec, kind: c.kind, x: c.x, y: c.y }))
+    },
+    sectors: NSEC,
+    colors: COLORS.slice(),
+    pauseHover() { if (!paused) { paused = true; pauseImpl(); } },
+    resumeHover() { if (paused) { paused = false; resumeImpl(); } },
+    introDone: false,
+    onIntroDone(cb) { if (typeof cb !== 'function') return; if (introDone) cb(); else introCbs.push(cb); },
+    skipIntro() { intro.forEach(a => { try { a.finish(); } catch (e) {} }); finishIntro(); },
+    svg: stage, camera, board
+  };
 
-  // Intro (Web Animations API)
+  if (reduce) { // static final state only
+    finishIntro();
+    document.dispatchEvent(new CustomEvent('cover:ready'));
+    return;
+  }
+
+  // Intro (Web Animations API), about 1.3s end to end
   const back = 'cubic-bezier(.34, 1.56, .64, 1)';
-  core.el.animate([
+  intro.push(core.el.animate([
     { transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .65 }, { transform: 'scale(1)' }
-  ], { duration: 650, delay: 100, easing: 'ease-out', fill: 'backwards' });
-  sectors.forEach((g, i) => g.animate([
+  ], { duration: 380, delay: 50, easing: 'ease-out', fill: 'backwards' }));
+  sectors.forEach((g, i) => intro.push(g.animate([
     { opacity: 0, transform: 'rotate(-14deg) scale(.82)' },
     { opacity: 1, transform: 'rotate(0deg) scale(1)' }
-  ], { duration: 850, delay: 500 + i * 130, easing: back, fill: 'backwards' }));
+  ], { duration: 350, delay: 250 + i * 70, easing: back, fill: 'backwards' })));
   cells.forEach(c => {
     if (c.kind !== 'empty') return;
-    c.el.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }],
-      { duration: 450, delay: 1400 + c.ring * 60, easing: back, fill: 'backwards' });
+    intro.push(c.el.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }],
+      { duration: 280, delay: 700 + c.ring * 30, easing: back, fill: 'backwards' }));
   });
+  Promise.all(intro.map(a => a.finished)).then(finishIntro, finishIntro);
 
   // Interaction state
   const FIELD = 2.5 * R * S3;      // lift radius (~2.5 cell spacings)
@@ -279,6 +421,7 @@
     const k = Math.min(1, dt / 90);
     lx += (px - lx) * k; ly += (py - ly) * k;
     lop += ((pointer ? 1 : 0) - lop) * Math.min(1, dt / 220);
+    if (!pointer && lop < 0.005) lop = 0;
     if (Math.abs(lop - (pointer ? 1 : 0)) > 0.005) busy = true;
     light.style.transform = 'translate(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px)';
     light.style.opacity = lop.toFixed(3);
@@ -339,9 +482,19 @@
     if (busy) requestAnimationFrame(frame); else running = false;
   }
 
+  // Pause: drop pointer + ripples + spins; the loop then eases lift/glow/light
+  // back to rest, clears the inline styles it set, and stops by itself.
+  pauseImpl = () => {
+    pointer = false; hovered = null;
+    ripples.length = 0;
+    for (const c of cells) c.spin0 = -1;
+    kick();
+  };
+  resumeImpl = () => {};
+
   // Hover (mouse/pen only): rAF-throttled via the shared loop
   addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
+    if (paused || e.pointerType === 'touch') return;
     cx = e.clientX; cy = e.clientY;
     if (!pointer) { pointer = true; const p = toBoard(cx, cy); lx = px = p.x; ly = py = p.y; }
     kick();
@@ -352,6 +505,7 @@
 
   // Click / tap: ripple from the clicked hex
   stage.addEventListener('pointerdown', e => {
+    if (paused) return;
     const p = toBoard(e.clientX, e.clientY);
     const c = cellAt(p.x, p.y);
     if (!c) return;
@@ -361,9 +515,12 @@
   });
 
   // Idle ripple from the centre every ~6s
-  const idle = () => { if (!document.hidden) { ripples.push({ q: 0, r: 0, t0: performance.now() }); kick(); } };
-  setTimeout(() => { idle(); setInterval(idle, 6000); }, 3200);
+  const idle = () => { if (!paused && !document.hidden) { ripples.push({ q: 0, r: 0, t0: performance.now() }); kick(); } };
+  setTimeout(() => { idle(); setInterval(idle, 6000); }, 2000);
+
+  document.dispatchEvent(new CustomEvent('cover:ready'));
 })();
 </script>
+<script src="tour.js"></script>
 </body>
 </html>
