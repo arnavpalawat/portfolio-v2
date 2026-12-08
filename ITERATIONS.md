@@ -18,3 +18,7 @@ Feedback: make the board massive and bleed off screen, more interesting name fon
 169-tile board off the right edge, Doto wordmark, frosted nav pill, hover-reveal sector components with experience badges.
 The intro motion script hit the Figma Starter plan limit; saved as mockups/pending-cover-motion.js.
 Feedback: hover should be purely aesthetic; move from Figma to a Claude artifact.
+
+## v5 — HTML cover (Claude artifact)
+Migrated to a single HTML page: same board, purely visual cursor field (lift, spin, glow trail, light), click ripples.
+Published as a private Claude artifact.

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnav Palawat</title>
+<meta name="claude:search" content="A dark landing page for a personal portfolio. A huge board of colored hexagon tiles, like a board-game map, fills the screen and bleeds off its edges. The tiles animate in sector by sector, a gentle ripple travels across them, and they lift, glow and spin in response to the cursor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Instrument+Sans:wght@400;500&display=swap">
+<style>
+  :root, :root[data-theme="dark"], :root[data-theme="light"] {
+    color-scheme: dark;
+    --night: #0D0F14;
+    --cream: #F3F0E8;
+    --gold: #F2B705;
+    --pad: clamp(16px, 3.2vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--night); color: var(--cream); }
+  body {
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-weight: 400;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  #cover { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+  #stage .hex { transform-box: fill-box; transform-origin: center; }
+  #stage .sector { transform-box: view-box; transform-origin: 0 0; }
+  #light { pointer-events: none; opacity: 0; }
+  #light-stop { stop-color: var(--cream); transition: stop-color .5s ease; }
+
+  /* Chrome */
+  .top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 3;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: var(--pad); pointer-events: none;
+  }
+  .top > * { pointer-events: auto; }
+  .mark {
+    margin: 0; display: flex; align-items: center; gap: 10px;
+    font-family: "Doto", ui-monospace, monospace; font-weight: 900;
+    font-size: 26px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .mark svg { width: 18px; height: 20px; flex: none; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(13, 15, 20, .72);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border: 1px solid rgba(243, 240, 232, .12); border-radius: 999px;
+    padding: 5px; font-size: 15px; font-weight: 500;
+  }
+  .pill a { padding: 8px 14px; border-radius: 999px; transition: background .2s ease; }
+  .pill a:hover, .pill a:focus-visible { background: rgba(243, 240, 232, .1); outline: none; }
+  .bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    padding: var(--pad); pointer-events: none;
+  }
+  .bottom > * { pointer-events: auto; }
+  .caption p { margin: 0; }
+  .caption .field { font-size: 17px; font-weight: 500; }
+  .caption .school { font-size: 15px; opacity: .6; margin-top: 4px; }
+  .scroll { padding: 10px 16px; gap: 9px; }
+  .scroll svg { width: 10px; height: 11px; }
+
+  @media (max-width: 599px) {
+    .top { flex-direction: column; align-items: flex-start; }
+    .mark { font-size: 22px; }
+    .pill { font-size: 14px; }
+    .pill a { padding: 7px 10px; }
+    .bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  }
+  /* scrims keep text readable where the board runs under it */
+  #cover::before, #cover::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
+  #cover::before { top: 0; height: 160px; background: linear-gradient(#0D0F14cc, #0D0F1400); }
+  #cover::after { bottom: 0; height: 240px; background: linear-gradient(#0D0F1400, #0D0F14e6); }
+  @media (min-width: 600px) { #cover::before { height: 120px; } #cover::after { height: 180px; background: linear-gradient(90deg, #0D0F14d9, #0D0F1400 45%); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="mark rise" style="--d:.2s">
+    <svg viewBox="0 0 18 20" aria-hidden="true"><polygon points="9,0 17.66,5 17.66,15 9,20 0.34,15 0.34,5" fill="#F3F0E8"/></svg>
+    arnav palawat
+  </h1>
+  <nav class="pill rise" style="--d:.35s" aria-label="Primary">
+    <a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="cover" aria-label="Cover">
+    <svg id="stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="light-grad">
+          <stop id="light-stop" offset="0" stop-opacity=".16"/>
+          <stop offset=".5" stop-color="#F3F0E8" stop-opacity=".05"/>
+          <stop offset="1" stop-color="#F3F0E8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="camera">
+        <g id="board" transform="translate(990 470)">
+          <circle id="light" r="320" fill="url(#light-grad)"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="bottom">
+      <div class="caption rise" style="--d:1.6s">
+        <p class="field">Finance + Computer Science</p>
+        <p class="school">University of Illinois, Class of 2030</p>
+      </div>
+      <a class="pill scroll rise" style="--d:1.8s" href="#work">
+        <svg viewBox="0 0 18 20" aria-hidden="true"><polygon points="9,0 17.66,5 17.66,15 9,20 0.34,15 0.34,5" fill="#F2B705"/></svg>
+        Scroll
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const S3 = Math.sqrt(3), R = 62, HR = 57, N = 7;
+  const COLORS = ['#2B5BFF', '#1E7A4F', '#FF4F8B', '#6A3DF0', '#F2B705', '#E2561F', '#9ED13B', '#0F4D36'];
+  const CREAM = '#F3F0E8';
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const RGB = COLORS.map(rgb), CR = rgb(CREAM);
+  const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const stage = document.getElementById('stage');
+  const board = document.getElementById('board');
+  const light = document.getElementById('light');
+  const lightStop = document.getElementById('light-stop');
+
+  // Responsive framing: desktop matches the 1440x900 design; phones centre the board.
+  const fit = () => stage.setAttribute('viewBox', innerWidth < 600 ? '0 -150 1980 1240' : '0 0 1440 900');
+  fit();
+  addEventListener('resize', fit);
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // Build board: sector groups, empties group, core.
+  const sectors = COLORS.map((c, i) => {
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'sector');
+    g.dataset.i = i;
+    board.appendChild(g);
+    return g;
+  });
+  const emptiesG = document.createElementNS(NS, 'g');
+  emptiesG.setAttribute('class', 'empties');
+  board.appendChild(emptiesG);
+
+  const pts = (x, y) => {
+    let s = '';
+    for (let k = 0; k < 6; k++) {
+      const a = Math.PI / 180 * (60 * k - 90);
+      s += (x + HR * Math.cos(a)).toFixed(2) + ',' + (y + HR * Math.sin(a)).toFixed(2) + ' ';
+    }
+    return s.trim();
+  };
+
+  const rnd = mulberry32(4242);
+  const cells = [], byKey = new Map();
+  let core = null;
+  for (let q = -N; q <= N; q++) {
+    for (let r = -N; r <= N; r++) {
+      const ring = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
+      if (ring > N) continue;
+      const x = R * S3 * (q + r / 2), y = R * 1.5 * r;
+      const el = document.createElementNS(NS, 'polygon');
+      el.setAttribute('points', pts(x, y));
+      el.dataset.q = q; el.dataset.r = r; el.dataset.ring = ring;
+      const c = { el, q, r, ring, x, y, sec: 0, kind: 'tile', base: 1, lift: 0, glow: 0, spin0: -1, tf: '', st: '' };
+      if (ring === 0) {
+        c.kind = 'core';
+        el.setAttribute('class', 'hex core');
+        el.setAttribute('fill', CREAM);
+        core = c;
+      } else {
+        const ang = (Math.atan2(y, x) + Math.PI) / (2 * Math.PI);
+        c.sec = Math.floor(ang * 8) % 8;
+        if (rnd() < 0.08 + ring * 0.03) {
+          c.kind = 'empty';
+          el.setAttribute('class', 'hex empty');
+          el.setAttribute('fill', 'none');
+          el.setAttribute('stroke', CREAM);
+          el.setAttribute('stroke-opacity', '0.16');
+          el.setAttribute('stroke-width', '1.2');
+          emptiesG.appendChild(el);
+        } else {
+          c.base = ring <= 2 ? 1 : ring <= 4 ? 0.85 : 0.65;
+          el.setAttribute('class', 'hex tile');
+          el.setAttribute('fill', COLORS[c.sec]);
+          el.setAttribute('fill-opacity', c.base);
+          sectors[c.sec].appendChild(el);
+        }
+      }
+      cells.push(c);
+      byKey.set(q + ',' + r, c);
+    }
+  }
+  board.appendChild(core.el);
+
+  if (reduce) return; // static final state only
+
+  // Intro (Web Animations API)
+  const back = 'cubic-bezier(.34, 1.56, .64, 1)';
+  core.el.animate([
+    { transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .65 }, { transform: 'scale(1)' }
+  ], { duration: 650, delay: 100, easing: 'ease-out', fill: 'backwards' });
+  sectors.forEach((g, i) => g.animate([
+    { opacity: 0, transform: 'rotate(-14deg) scale(.82)' },
+    { opacity: 1, transform: 'rotate(0deg) scale(1)' }
+  ], { duration: 850, delay: 500 + i * 130, easing: back, fill: 'backwards' }));
+  cells.forEach(c => {
+    if (c.kind !== 'empty') return;
+    c.el.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }],
+      { duration: 450, delay: 1400 + c.ring * 60, easing: back, fill: 'backwards' });
+  });
+
+  // Interaction state
+  const FIELD = 2.5 * R * S3;      // lift radius (~2.5 cell spacings)
+  const GLOW = 1.6 * R * S3;       // outline glow radius
+  const hexDist = (q1, r1, q2, r2) => (Math.abs(q1 - q2) + Math.abs(r1 - r2) + Math.abs(q1 + r1 - q2 - r2)) / 2;
+  const ripples = [];
+  let pointer = false, cx = 0, cy = 0, px = 0, py = 0;
+  let lx = 0, ly = 0, lop = 0, tint = '', hovered = null;
+  let running = false, last = 0;
+  const svgPt = stage.createSVGPoint();
+
+  const toBoard = (x, y) => {
+    svgPt.x = x; svgPt.y = y;
+    return svgPt.matrixTransform(board.getScreenCTM().inverse());
+  };
+  const cellAt = (x, y) => {
+    const fq = (S3 / 3 * x - y / 3) / R, fr = (2 / 3 * y) / R, fs = -fq - fr;
+    let q = Math.round(fq), r = Math.round(fr), s = Math.round(fs);
+    const dq = Math.abs(q - fq), dr = Math.abs(r - fr), ds = Math.abs(s - fs);
+    if (dq > dr && dq > ds) q = -r - s; else if (dr > ds) r = -q - s;
+    return byKey.get(q + ',' + r) || null;
+  };
+  const backOut = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  const kick = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+
+  function frame(now) {
+    const dt = Math.min(50, now - last); last = now;
+    let busy = pointer;
+
+    if (pointer) {
+      const p = toBoard(cx, cy); px = p.x; py = p.y;
+      const h = cellAt(px, py);
+      if (h !== hovered) {
+        if (h && h.kind === 'tile') h.spin0 = now;
+        hovered = h;
+        const t = h ? (h.kind === 'core' ? CREAM : COLORS[h.sec]) : CREAM;
+        if (t !== tint) { tint = t; lightStop.style.stopColor = t; }
+      }
+    }
+    // Soft light follows the pointer
+    const k = Math.min(1, dt / 90);
+    lx += (px - lx) * k; ly += (py - ly) * k;
+    lop += ((pointer ? 1 : 0) - lop) * Math.min(1, dt / 220);
+    if (Math.abs(lop - (pointer ? 1 : 0)) > 0.005) busy = true;
+    light.style.transform = 'translate(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px)';
+    light.style.opacity = lop.toFixed(3);
+
+    for (let i = ripples.length - 1; i >= 0; i--) if (now - ripples[i].t0 > 2000) ripples.splice(i, 1);
+    if (ripples.length) busy = true;
+
+    for (const c of cells) {
+      // Ripple wave by hex distance from each origin
+      let w = 0;
+      for (const rp of ripples) {
+        const lt = (now - rp.t0) / 1000 - hexDist(c.q, c.r, rp.q, rp.r) * 0.075;
+        if (lt > 0 && lt < 0.7) w = Math.max(w, Math.sin(Math.PI * lt / 0.7));
+      }
+      // Cursor field
+      let f = 0, d = Infinity;
+      if (pointer) {
+        d = Math.hypot(c.x - px, c.y - py);
+        if (d < FIELD) { f = 1 - d / FIELD; f = f * f * (3 - 2 * f); }
+      }
+      c.lift += (f - c.lift) * Math.min(1, dt / 110);
+      if (c.lift < 0.001) c.lift = 0;
+
+      let s, rot = 0;
+      if (c.spin0 >= 0) {
+        const t = (now - c.spin0) / 480;
+        if (t >= 1) c.spin0 = -1; else { rot = 60 * backOut(t); busy = true; }
+      }
+      if (c.kind === 'empty') {
+        if (d < GLOW) c.glow = Math.max(c.glow, 1 - d / GLOW);
+        else c.glow = Math.max(0, c.glow - dt / 600);
+        s = (1 - 0.55 * w) * (1 + 0.06 * c.lift);
+        const st = c.glow > 0
+          ? mix(CR, RGB[c.sec], Math.min(1, c.glow * 1.4)) + '|' + (0.16 + 0.7 * c.glow).toFixed(3) + '|' + (1.2 + 0.8 * c.glow).toFixed(2)
+          : '';
+        if (st !== c.st) {
+          c.st = st;
+          const [col, op, sw] = st ? st.split('|') : ['', '', ''];
+          c.el.style.stroke = col; c.el.style.strokeOpacity = op; c.el.style.strokeWidth = sw;
+        }
+        if (c.glow > 0) busy = true;
+      } else if (c.kind === 'core') {
+        s = (1 + 0.25 * w) * (1 + 0.06 * c.lift);
+      } else {
+        s = (1 + 0.12 * c.lift) * (1 + 0.06 * w);
+        const st = c.lift > 0 ? mix(RGB[c.sec], CR, 0.2 * c.lift) + '|' + (c.base + (1 - c.base) * c.lift).toFixed(3) : '';
+        if (st !== c.st) {
+          c.st = st;
+          const [col, op] = st ? st.split('|') : ['', ''];
+          c.el.style.fill = col; c.el.style.fillOpacity = op;
+        }
+      }
+      if (c.lift > 0) busy = true;
+      const tf = (rot ? 'rotate(' + rot.toFixed(1) + 'deg) ' : '') + (Math.abs(s - 1) > 0.0005 ? 'scale(' + s.toFixed(4) + ')' : '');
+      if (tf !== c.tf) { c.tf = tf; c.el.style.transform = tf; }
+    }
+
+    if (busy) requestAnimationFrame(frame); else running = false;
+  }
+
+  // Hover (mouse/pen only): rAF-throttled via the shared loop
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    cx = e.clientX; cy = e.clientY;
+    if (!pointer) { pointer = true; const p = toBoard(cx, cy); lx = px = p.x; ly = py = p.y; }
+    kick();
+  }, { passive: true });
+  const leave = () => { pointer = false; hovered = null; kick(); };
+  document.documentElement.addEventListener('pointerleave', leave);
+  addEventListener('blur', leave);
+
+  // Click / tap: ripple from the clicked hex
+  stage.addEventListener('pointerdown', e => {
+    const p = toBoard(e.clientX, e.clientY);
+    const c = cellAt(p.x, p.y);
+    if (!c) return;
+    ripples.push({ q: c.q, r: c.r, t0: performance.now() });
+    if (ripples.length > 4) ripples.shift();
+    kick();
+  });
+
+  // Idle ripple from the centre every ~6s
+  const idle = () => { if (!document.hidden) { ripples.push({ q: 0, r: 0, t0: performance.now() }); kick(); } };
+  setTimeout(() => { idle(); setInterval(idle, 6000); }, 3200);
+})();
+</script>
+</body>
+</html>
