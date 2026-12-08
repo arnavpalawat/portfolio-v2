@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>arnav palawat</title>
+  <polygon points="32,32 32.00,0.50 59.28,16.25" fill="#2B5BFF"/>
+  <polygon points="32,32 59.28,16.25 59.28,47.75" fill="#1E7A4F"/>
+  <polygon points="32,32 59.28,47.75 32.00,63.50" fill="#6A3DF0"/>
+  <polygon points="32,32 32.00,63.50 4.72,47.75" fill="#F2B705"/>
+  <polygon points="32,32 4.72,47.75 4.72,16.25" fill="#9ED13B"/>
+  <polygon points="32,32 4.72,16.25 32.00,0.50" fill="#FF4F8B"/>
+  <circle cx="32" cy="32" r="13.5" fill="#F3F0E8" stroke="#0D0F14" stroke-width="2"/>
+  <circle cx="32" cy="27.6" r="3.4" fill="none" stroke="#D7263D" stroke-width="2.6"/>
+  <circle cx="32" cy="35.4" r="4.2" fill="none" stroke="#D7263D" stroke-width="2.6"/>
+</svg>
