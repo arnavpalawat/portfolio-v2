@@ -5,8 +5,8 @@ Needs the GitHub CLI, logged in (`gh auth login`). Run from the repo root:
 
     python3 scripts/update-commits.py [github-login]
 
-It asks GitHub for the last year of the contribution calendar plus commit
-counts per public repository, then rewrites the JSON block between the
+It asks GitHub for the last year of the contribution calendar plus
+every commit in a public repository, then rewrites the JSON block between the
 `commits-data` markers in site/index.html. Private repositories are never
 named; their contributions only show up as counts on the calendar, the
 same way they do on a GitHub profile.
@@ -30,10 +30,6 @@ query($login: String!) {
         totalContributions
         weeks { contributionDays { date contributionCount } }
       }
-      commitContributionsByRepository(maxRepositories: 25) {
-        repository { name isPrivate isFork }
-        contributions { totalCount }
-      }
     }
   }
 }
@@ -48,14 +44,29 @@ def fetch():
     return json.loads(out)["data"]["user"]["contributionsCollection"]
 
 
+def fetch_commits(since):
+    """Every commit authored in a public repo since `since` (GitHub's commit search)."""
+    out = subprocess.run(
+        ["gh", "api", "-X", "GET", "search/commits",
+         "-f", f"q=author:{LOGIN} committer-date:>={since}",
+         "-f", "sort=committer-date", "-f", "order=desc", "-f", "per_page=100", "--paginate",
+         "--jq", ".items[] | select(.repository.private | not) | "
+                 "[.commit.committer.date, .repository.name, (.commit.message | split(\"\\n\")[0]), .sha]"],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    rows = [json.loads(line) for line in out.splitlines() if line.strip()]
+    seen, commits = set(), []
+    for date, repo, msg, sha in rows:
+        if sha in seen:
+            continue
+        seen.add(sha)
+        commits.append([date[:10], repo, msg[:140], sha[:7]])
+    commits.sort(key=lambda c: c[0], reverse=True)
+    return commits
+
+
 def build(c):
     days = [d for w in c["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
-    repos = [
-        [r["repository"]["name"], r["contributions"]["totalCount"]]
-        for r in c["commitContributionsByRepository"]
-        if not r["repository"]["isPrivate"] and not r["repository"]["isFork"]
-    ]
-    repos.sort(key=lambda r: -r[1])
     return {
         "user": LOGIN,
         "updated": datetime.date.today().isoformat(),
@@ -63,14 +74,14 @@ def build(c):
         "counts": [d["contributionCount"] for d in days],
         "total": c["contributionCalendar"]["totalContributions"],
         "commits": c["totalCommitContributions"],
-        "repos": repos[:6],
+        "log": fetch_commits(days[0]["date"]),
     }
 
 
 def main():
     data = build(fetch())
     html = PAGE.read_text()
-    block = json.dumps(data, separators=(",", ":"))
+    block = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")  # safe inside <script>
     pattern = re.compile(
         r'(<script type="application/json" id="commits-data">)(.*?)(</script>)', re.S
     )
@@ -79,6 +90,7 @@ def main():
     html = pattern.sub(lambda m: m.group(1) + block + m.group(3), html, count=1)
     PAGE.write_text(html)
     print(f"{data['total']} contributions, {data['commits']} commits, "
+          f"{len(data['log'])} public commits listed, "
           f"{len(data['counts'])} days from {data['start']}; updated {PAGE.name}")
 
 
