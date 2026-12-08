@@ -14,6 +14,8 @@ A single-page portfolio built around a hexagon board. Each colour on the board i
 | Pink `#FF4F8B` | off the clock |
 | Cream `#F3F0E8` | about + contact |
 
+After About, a commit-history section shows the last year of GitHub contributions as a honeycomb, one hex per day, plus commits per public repo.
+
 ## Run it locally
 
 No build step. Serve the `site` folder and open it:
@@ -30,6 +32,7 @@ Then open http://localhost:8765. Links like `#trading` or `#about` jump straight
 - `site/tour.js`: the scroll camera. Tuning constants (segment lengths, easing, zoom) are at the top.
 - `site/tour.css`: styles that only apply while the tour is running.
 - `site/favicon.svg`: the site icon, a Catan-style hex tile in the six chapter colours around a cream token.
+- `scripts/update-commits.py`: refreshes the commit-history section from GitHub (needs the `gh` CLI, logged in). Run `python3 scripts/update-commits.py`.
 - `color-scheme/`: the palette as CSS tokens, with a preview page.
 - `mockups/`: screen recordings of earlier versions.
 - `ITERATIONS.md`: what changed in each version and why.

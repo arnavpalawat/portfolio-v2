@@ -121,6 +121,39 @@
   .contact-links { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 18px; font-weight: 500; }
   .contact-links a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .contact-links a:hover, .contact-links a:focus-visible { text-decoration-thickness: 2px; }
+
+  /* Commit history: a cream band after About, scrolls normally */
+  .commits { position: relative; z-index: 2; background: var(--cream); color: #0D0F14;
+    padding: calc(var(--pad) + 40px) var(--pad) calc(var(--pad) + 72px); }
+  .commits__body { width: 100%; max-width: 1080px; }
+  .commits h2 { margin: 0; font-weight: 500; font-size: clamp(36px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em; }
+  .commits .meta { margin: 14px 0 0; font-size: 15px; font-weight: 500; opacity: .78; }
+  .commits .meta a, .commits-note a { color: inherit; text-underline-offset: 3px; }
+  .commits h3 { margin: 44px 0 0; font-size: 15px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+  .commit-stats { display: flex; flex-wrap: wrap; gap: 18px 44px; margin: 30px 0 0; }
+  .commit-stats div { display: flex; flex-direction: column-reverse; gap: 6px; }
+  .commit-stats dt { font-size: 14px; font-weight: 500; opacity: .65; }
+  .commit-stats dd { margin: 0; font-family: "Doto", ui-monospace, monospace; font-weight: 900; font-size: clamp(34px, 5vw, 56px); line-height: .9; }
+  .hm-scroll { margin: 34px 0 0; overflow-x: auto; scrollbar-width: thin; }
+  .hm { display: block; width: 100%; min-width: 760px; height: auto; overflow: visible; }
+  .hm text { font: 500 11px "Instrument Sans", system-ui, sans-serif; fill: #0D0F14; opacity: .55; }
+  .hm .day { transition: transform .25s cubic-bezier(.2,.7,.2,1); transform-box: fill-box; transform-origin: center; }
+  .hm .day:hover, .hm .day.is-on { transform: scale(1.35); stroke: #0D0F14; stroke-width: 1.5; }
+  .hm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 12px; font-size: 14px; font-weight: 500; }
+  .hm-readout { margin: 0; min-height: 1.4em; }
+  .hm-legend { margin: 0; display: flex; align-items: center; gap: 8px; opacity: .7; }
+  .hm-legend svg { width: 92px; height: 16px; }
+  .repo-bars { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .repo-bars li { display: grid; grid-template-columns: minmax(0, 19em) 1fr 2.5em; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; }
+  .repo-bars a { color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: "Doto", ui-monospace, monospace; font-weight: 900; font-size: 17px; }
+  .repo-bars a:hover, .repo-bars a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  .repo-bars .bar { height: 14px; border-radius: 3px; background: var(--bc); transform-origin: left; }
+  .repo-bars .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .commits-note { margin: 28px 0 0; font-size: 13px; opacity: .6; }
+  @media (max-width: 599px) {
+    .repo-bars li { grid-template-columns: minmax(0, 1fr) 2.5em; }
+    .repo-bars .bar { grid-column: 1 / -1; grid-row: 2; }
+  }
 </style>
 <link rel="stylesheet" href="tour.css">
 </head>
@@ -245,6 +278,24 @@
         </ul>
       </div>
     </div>
+  </section>
+  <section class="commits" id="commits" aria-labelledby="commits-h">
+    <div class="commits__body">
+      <h2 id="commits-h">commit history</h2>
+      <p class="meta">last 12 months on <a href="https://github.com/arnavpalawat">github.com/arnavpalawat</a></p>
+      <dl class="commit-stats" id="commit-stats"></dl>
+      <div class="hm-scroll" id="hm-scroll">
+        <svg class="hm" id="hm" role="img" aria-labelledby="hm-desc"><desc id="hm-desc">Contribution calendar for the last year, one hexagon per day.</desc></svg>
+      </div>
+      <div class="hm-foot">
+        <p class="hm-readout" id="hm-readout" aria-live="polite">Hover a day to see its count.</p>
+        <p class="hm-legend" aria-hidden="true">less <svg viewBox="0 0 92 16" id="hm-legend"></svg> more</p>
+      </div>
+      <h3>Most commits</h3>
+      <ol class="repo-bars" id="repo-bars"></ol>
+      <p class="commits-note" id="commits-note"></p>
+    </div>
+    <script type="application/json" id="commits-data">{"user":"arnavpalawat","updated":"2026-12-08","start":"2025-12-07","counts":[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,1,0,1,1,0,0,0,2,0,0,0,1,1,20,1,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,3,0,0,0,3,0,0,0,0,0,0,0,2,0,2,0,0,0,0,0,0,0,0,7,1,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0,2,2,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,17,0,0,1,1,0,1,44,3],"total":156,"commits":81,"repos":[["neetcode-submissions",20],["portfolio-v2",16],["paired-commodities-backtest",14],["clairvoyant-web",14],["instinct",8],["arbitrator",4]]}</script>
   </section>
 </main>
 
@@ -541,6 +592,109 @@
   setTimeout(() => { idle(); setInterval(idle, 6000); }, 2000);
 
   document.dispatchEvent(new CustomEvent('cover:ready'));
+})();
+</script>
+<script>
+/* Commit history: draws the GitHub contribution calendar as a honeycomb (flat-top hexes,
+   one column per week) from the JSON block that scripts/update-commits.py writes. */
+(() => {
+  const el = document.getElementById('commits-data');
+  let D; try { D = JSON.parse(el.textContent); } catch { return; }
+  if (!D || !D.counts || !D.counts.length) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.append(n); return n; };
+  const GREEN = '#1E7A4F', INK = '#0D0F14';
+  const level = n => n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4;
+  const fillFor = l => l ? GREEN : INK;
+  const opFor = l => [0.08, 0.35, 0.58, 0.8, 1][l];
+  const hexPts = (cx, cy, r) => Array.from({ length: 6 }, (_, k) => {
+    const a = Math.PI / 3 * k; return (cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2);
+  }).join(' ');
+
+  const start = new Date(D.start + 'T00:00:00Z');
+  const days = D.counts.map((n, i) => {
+    const d = new Date(start.getTime() + i * 864e5);
+    return { n, d, dow: d.getUTCDay() };
+  });
+  // Weeks start on Sunday, like GitHub's calendar
+  const off = days[0].dow;
+  days.forEach((x, i) => { x.w = Math.floor((i + off) / 7); });
+
+  // Stats
+  let best = 0, run = 0, cur = 0, active = 0, peak = days[0];
+  days.forEach(x => { if (x.n) { active++; run++; best = Math.max(best, run); } else run = 0; if (x.n > peak.n) peak = x; });
+  for (let i = days.length - 1; i >= 0 && days[i].n; i--) cur++;
+  const fmt = (d, o) => d.toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o));
+  const stats = [[D.total, 'contributions'], [D.commits, 'commits'], [active, 'active days'], [best, 'day best streak']];
+  const dl = document.getElementById('commit-stats');
+  dl.innerHTML = stats.map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+  // Honeycomb
+  const R = 10, DX = R * 1.5, DY = R * Math.sqrt(3), TOP = 22, LEFT = 30;
+  const weeks = days[days.length - 1].w + 1;
+  const W = LEFT + (weeks - 1) * DX + R * 2 + 4, H = TOP + 7 * DY + DY / 2 + 4;
+  const svg = document.getElementById('hm');
+  svg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${H.toFixed(1)}`);
+  const pos = x => ({ cx: LEFT + R + x.w * DX, cy: TOP + DY / 2 + x.dow * DY + (x.w % 2 ? DY / 2 : 0) });
+  ['Mon', 'Wed', 'Fri'].forEach((t, j) => mk('text', { x: 0, y: TOP + DY / 2 + (1 + 2 * j) * DY + 4 }, svg).textContent = t);
+  let lastM = -1;
+  days.forEach(x => {
+    if (x.d.getUTCDate() <= 7 && x.dow === 0 && x.d.getUTCMonth() !== lastM) {
+      lastM = x.d.getUTCMonth();
+      mk('text', { x: LEFT + x.w * DX, y: 12 }, svg).textContent = fmt(x.d, { month: 'short' });
+    }
+  });
+  const g = mk('g', {}, svg);
+  const readout = document.getElementById('hm-readout');
+  const say = x => {
+    const what = x.n === 0 ? 'No contributions' : x.n === 1 ? '1 contribution' : x.n + ' contributions';
+    return `${what} on ${fmt(x.d, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}`;
+  };
+  const cells = days.map(x => {
+    const { cx, cy } = pos(x), l = level(x.n);
+    const c = mk('polygon', { class: 'day', points: hexPts(cx, cy, R * 0.9), fill: fillFor(l), 'fill-opacity': opFor(l) }, g);
+    mk('title', {}, c).textContent = say(x);
+    c.addEventListener('pointerenter', () => { readout.textContent = say(x); });
+    return c;
+  });
+  svg.addEventListener('pointerleave', () => { readout.textContent = `Busiest day: ${say(peak)}.`; });
+  readout.textContent = `Busiest day: ${say(peak)}.`;
+
+  const lg = document.getElementById('hm-legend');
+  [0, 1, 2, 3, 4].forEach(l => mk('polygon', { points: hexPts(9 + l * 18.5, 8, 8), fill: fillFor(l), 'fill-opacity': opFor(l) }, lg));
+
+  // Most commits per public repo, coloured with the chapter palette
+  const PAL = ['#2B5BFF', '#1E7A4F', '#6A3DF0', '#F2B705', '#9ED13B', '#FF4F8B'];
+  const maxN = Math.max(...D.repos.map(r => r[1]), 1);
+  const ol = document.getElementById('repo-bars');
+  ol.innerHTML = D.repos.map(([name, n], i) =>
+    `<li><a href="https://github.com/${D.user}/${encodeURIComponent(name)}">${name}</a>` +
+    `<span class="bar" style="--bc:${PAL[i % 6]};width:${(n / maxN * 100).toFixed(1)}%" aria-hidden="true"></span>` +
+    `<span class="n">${n}</span></li>`).join('');
+  ol.setAttribute('aria-label', 'Commits by public repository');
+  document.getElementById('commits-note').textContent =
+    `Updated ${fmt(new Date(D.updated + 'T00:00:00Z'), { month: 'short', day: 'numeric', year: 'numeric' })}. Private work shows as counts only.`;
+
+  // Start the scroller at the most recent weeks on narrow screens
+  const sc = document.getElementById('hm-scroll');
+  requestAnimationFrame(() => { sc.scrollLeft = sc.scrollWidth; });
+
+  // Cells ripple in, oldest week first, the first time the calendar is seen
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const bars = [...ol.querySelectorAll('.bar')];
+  cells.forEach(c => c.style.opacity = 0); bars.forEach(b => b.style.transform = 'scaleX(0)');
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    cells.forEach((c, i) => c.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }],
+      { duration: 380, delay: days[i].w * 14 + days[i].dow * 10, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })
+      .finished.then(() => { c.style.opacity = ''; }, () => {}));
+    bars.forEach((b, i) => b.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: 700, delay: 300 + i * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })
+      .finished.then(() => { b.style.transform = ''; }, () => {}));
+    cells.forEach(c => c.style.opacity = ''); bars.forEach(b => b.style.transform = '');
+  }, { threshold: 0.25 });
+  io.observe(svg);
 })();
 </script>
 <script src="tour.js"></script>
