@@ -21,6 +21,11 @@ import sys
 LOGIN = sys.argv[1] if len(sys.argv) > 1 else "arnavpalawat"
 PAGE = pathlib.Path(__file__).resolve().parent.parent / "site" / "index.html"
 
+# Commits to leave out of the public list (full or short SHAs).
+HIDE = {
+    "6bc8db284865bb57cae55bf19297c7bd08f31a62",  # portfolio-v2: early research commit
+}
+
 QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -57,7 +62,7 @@ def fetch_commits(since):
     rows = [json.loads(line) for line in out.splitlines() if line.strip()]
     seen, commits = set(), []
     for date, repo, msg, sha in rows:
-        if sha in seen:
+        if sha in seen or any(sha.startswith(h) for h in HIDE):
             continue
         seen.add(sha)
         commits.append([date[:10], repo, msg[:140], sha[:7]])
