@@ -9,3 +9,7 @@ Feedback: too text-heavy, too much jargon; change the whole style.
 ## v2 — Scroll-story cover (Figma, archived)
 Dark background, serif name, one line of text, a blurred orb cycling through the 8 colors. Recording: mockups/cover-animation.mp4.
 Feedback: replace the big name with an animated vector; small name top-left.
+
+## v3 — Animated hex board (Figma, archived)
+127 hexagon tiles in 8 color sectors pop in and ripple outward. Recording: mockups/cover-hex-animation.mp4.
+Feedback: make the board massive and bleed off screen, more interesting name font, hover that unveils something.
