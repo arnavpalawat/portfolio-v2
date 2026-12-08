@@ -144,9 +144,13 @@
     document.addEventListener('focusin', onFocusIn, { signal: T.ac.signal });
     addEventListener('hashchange', () => { const tg = targetFor(hashId()); if (tg) goTo(tg, false); }, { signal: T.ac.signal });
 
+    const hash0 = hashId(); // read before the first render rewrites the hash for the cover
     T.active = -2; T.moving = false; T.shown = scrollY - T.top; T.snap = true;
     render(T.shown);
-    const deep = () => { const tg = T && location.hash.length > 1 && targetFor(hashId()); if (tg) { if (T.Cover.skipIntro) T.Cover.skipIntro(); jump(tg.y); } };
+    const deep = () => {
+      const tg = T && hash0 && targetFor(hash0);
+      if (tg) { if (T.Cover.skipIntro) T.Cover.skipIntro(); jump(tg.y); }
+    };
     requestAnimationFrame(deep);
     if (document.readyState !== 'complete') addEventListener('load', deep, { once: true, signal: T.ac.signal });
   }

@@ -105,6 +105,13 @@
     font-size: clamp(48px, 9vw, 120px); line-height: .95; letter-spacing: -0.02em;
   }
   .chapter .spark { display: block; margin-top: 28px; width: min(100%, 420px); height: auto; }
+  .algos { list-style: none; margin: 22px 0 0; padding: 0; border-top: 2px solid color-mix(in srgb, currentColor 22%, transparent); }
+  .algos a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; color: inherit; text-decoration: none;
+    border-bottom: 2px solid color-mix(in srgb, currentColor 22%, transparent); transition: padding .25s ease; }
+  .algos a:hover, .algos a:focus-visible { padding-left: 10px; }
+  .algo-name { font-family: "Doto", ui-monospace, monospace; font-weight: 900; font-size: clamp(17px, 2vw, 22px); overflow-wrap: anywhere; }
+  .algo-tag { font-size: 13px; font-weight: 500; opacity: .65; align-self: center; white-space: nowrap; }
+  .algo-desc { grid-column: 1 / -1; font-size: 15px; line-height: 1.4; font-weight: 500; opacity: .85; }
   .core { --c: #F3F0E8; --ink: #0D0F14; }
   .core h3 { margin: 40px 0 0; font-size: 15px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
   .contact-links { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 18px; font-weight: 500; }
@@ -155,26 +162,26 @@
 
   <section class="chapter" id="cumulus" data-sector="0" style="--c:#2B5BFF;--ink:#F3F0E8" aria-labelledby="cumulus-h">
     <div class="chapter__body">
-      <h2 id="cumulus-h">Cumulus Labs</h2>
-      <p class="meta">Software engineering intern · YC W26 · Dec 2025 – Apr 2026</p>
-      <p class="lede">Tuned how AI models share GPUs so video analysis ran twice as fast, and built a shoplifting detector that led to a retail pilot.</p>
+      <h2 id="cumulus-h">cumulus labs</h2>
+      <p class="meta">swe intern · yc w26</p>
+      <p class="lede">Tested job separation frameworks and built a shoplifting detection POC.</p>
       <p class="fig-num">2× faster</p>
     </div>
   </section>
 
   <section class="chapter" id="third-jefferson" data-sector="1" style="--c:#1E7A4F;--ink:#F3F0E8" aria-labelledby="third-jefferson-h">
     <div class="chapter__body">
-      <h2 id="third-jefferson-h">Third &amp; Jefferson</h2>
-      <p class="meta">Private equity analyst · Sep 2024 – Nov 2025</p>
-      <p class="lede">Researched companies before they were bought and built models of healthcare demand across New York, New Jersey and DC.</p>
+      <h2 id="third-jefferson-h">third &amp; jefferson</h2>
+      <p class="meta">pe analyst</p>
+      <p class="lede">Built financial and sizing models of healthcare demand across New York, New Jersey and DC.</p>
       <p class="fig-num">150 companies screened</p>
     </div>
   </section>
 
   <section class="chapter" id="headon" data-sector="2" style="--c:#6A3DF0;--ink:#F3F0E8" aria-labelledby="headon-h">
     <div class="chapter__body">
-      <h2 id="headon-h">HeadOn</h2>
-      <p class="meta">Machine learning researcher · Jun 2024 – Aug 2025</p>
+      <h2 id="headon-h">headon</h2>
+      <p class="meta">ml researcher</p>
       <p class="lede">Built a system that checks AI transcripts against the original audio, cutting made-up answers by a quarter.</p>
       <p class="fig-num">25% fewer errors</p>
     </div>
@@ -182,8 +189,8 @@
 
   <section class="chapter" id="hackprinceton" data-sector="3" style="--c:#F2B705;--ink:#0D0F14" aria-labelledby="hackprinceton-h">
     <div class="chapter__body">
-      <h2 id="hackprinceton-h">HackPrinceton</h2>
-      <p class="meta">1st place (Peri) · 2nd place (Photon) · Nov 2026</p>
+      <h2 id="hackprinceton-h">hackprinceton</h2>
+      <p class="meta">1st peri · 2nd photon</p>
       <p class="lede">Built Restock, a camera system that counts a restaurant's stock, and tested it live in a real kitchen.</p>
       <p class="fig-num">1st place</p>
     </div>
@@ -192,13 +199,13 @@
   <section class="chapter" id="trading" data-sector="4" style="--c:#9ED13B;--ink:#0D0F14" aria-labelledby="trading-h">
     <div class="chapter__body">
       <h2 id="trading-h">Trading algorithms</h2>
-      <p class="meta">Personal project</p>
-      <p class="lede">Writing and testing my own trading strategies.</p>
-      <svg class="spark" viewBox="0 0 420 120" aria-hidden="true" focusable="false">
-        <line x1="0" y1="119" x2="420" y2="119" stroke="#0D0F14" stroke-opacity=".25" stroke-width="2"/>
-        <polyline fill="none" stroke="#0D0F14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"
-          points="4,96 40,88 72,100 104,74 136,82 168,60 200,70 232,48 264,58 296,36 328,44 360,22 392,30 416,12"/>
-      </svg>
+      <p class="meta">personal projects · github</p>
+      <ul class="algos">
+        <li><a href="https://github.com/arnavpalawat/arbitrator" target="_blank" rel="noopener"><span class="algo-name">arbitrator<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Finds the same event priced differently on Kalshi and Polymarket, and sizes the hedge.</span><span class="algo-tag">python · 2026</span></a></li>
+        <li><a href="https://github.com/arnavpalawat/paired-commodities-backtest" target="_blank" rel="noopener"><span class="algo-name">paired-commodities-backtest<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Options-spread pairs trade on gold/silver and WTI/Brent, backtested over 18 years. It doesn't work, and the write-up shows why.</span><span class="algo-tag">python · 2026</span></a></li>
+        <li><a href="https://github.com/arnavpalawat/BOPM_Options_ARIMA" target="_blank" rel="noopener"><span class="algo-name">BOPM_Options_ARIMA<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Binomial option pricing with an ARIMA forecast for the next move, plus the hedge ratio.</span><span class="algo-tag">python · 2024</span></a></li>
+        <li><a href="https://github.com/arnavpalawat/Swing_Trading_Algorithm" target="_blank" rel="noopener"><span class="algo-name">Swing_Trading_Algorithm<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Fits the best ARIMA model for a ticker to forecast swing moves.</span><span class="algo-tag">python · 2024</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -206,14 +213,14 @@
     <div class="chapter__body">
       <h2 id="interests-h">Off the clock</h2>
       <p class="meta">Interests</p>
-      <p class="lede">Poker, Catan, pick-up soccer, endurance running and swimming, and golf.</p>
+      <p class="lede">Poker, Catan, running, swimming, golf.</p>
     </div>
   </section>
 
   <section class="core" id="about" data-core aria-labelledby="about-h">
     <div class="core__body">
       <h2 id="about-h">About</h2>
-      <p class="lede">I study finance, computer science and philosophy at the University of Illinois Urbana-Champaign. I like building things that ship.</p>
+      <p class="lede">I study finance, CS, philosophy and law at UIUC.</p>
       <div id="contact">
         <h3>Contact</h3>
         <ul class="contact-links">
