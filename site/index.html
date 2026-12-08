@@ -46,7 +46,10 @@
     font-family: "Doto", ui-monospace, monospace; font-weight: 900;
     font-size: 26px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
   }
-  .mark svg { width: 18px; height: 20px; flex: none; }
+  .mark svg { width: 23px; height: 26px; flex: none; }
+  .mark-wedges { transform-box: view-box; transform-origin: 32px 32px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .mark:hover .mark-wedges { transform: rotate(60deg); }
+  @media (prefers-reduced-motion: reduce) { .mark-wedges { transition: none; } }
   .pill {
     display: inline-flex; align-items: center; gap: 4px;
     background: rgba(13, 15, 20, .72);
@@ -124,7 +127,20 @@
 <body>
 <header class="top">
   <h1 class="mark rise" style="--d:.1s">
-    <svg viewBox="0 0 18 20" aria-hidden="true"><polygon points="9,0 17.66,5 17.66,15 9,20 0.34,15 0.34,5" fill="#F3F0E8"/></svg>
+    <svg class="mark-icon" viewBox="3.7 -0.5 56.6 65" aria-hidden="true">
+      <g class="mark-wedges">
+      <polygon points="32,32 32.00,0.50 59.28,16.25" fill="#2B5BFF"/>
+      <polygon points="32,32 59.28,16.25 59.28,47.75" fill="#1E7A4F"/>
+      <polygon points="32,32 59.28,47.75 32.00,63.50" fill="#6A3DF0"/>
+      <polygon points="32,32 32.00,63.50 4.72,47.75" fill="#F2B705"/>
+      <polygon points="32,32 4.72,47.75 4.72,16.25" fill="#9ED13B"/>
+      <polygon points="32,32 4.72,16.25 32.00,0.50" fill="#FF4F8B"/>
+      </g>
+      <circle cx="32" cy="32" r="13.5" fill="#F3F0E8" stroke="#0D0F14" stroke-width="2"/>
+      <circle cx="32" cy="27.6" r="3.4" fill="none" stroke="#D7263D" stroke-width="2.6"/>
+      <circle cx="32" cy="35.4" r="4.2" fill="none" stroke="#D7263D" stroke-width="2.6"/>
+      <polygon points="32,0.5 59.28,16.25 59.28,47.75 32,63.5 4.72,47.75 4.72,16.25" fill="none" stroke="#0D0F14" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
     arnav palawat
   </h1>
   <nav class="pill rise" style="--d:.15s" aria-label="Primary">

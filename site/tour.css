@@ -69,7 +69,7 @@ html.tour-dip main { opacity: 0; }
 
 /* Wordmark follows the chapter's ink so it stays readable on gold, lime, cream */
 html.tour-on .top .mark { color: var(--tour-ink); /* unset = invalid = inherits */ transition: color .3s ease; }
-html.tour-on .top .mark svg polygon { fill: currentColor; }
+html.tour-on .top .mark svg:not(.mark-icon) polygon { fill: currentColor; }
 
 /* Progress: 6 chapter hexes + the cream core, bottom-right */
 .tour-progress {
