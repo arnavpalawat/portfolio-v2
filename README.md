@@ -14,7 +14,7 @@ A single-page portfolio built around a hexagon board. Each colour on the board i
 | Pink `#FF4F8B` | off the clock |
 | Cream `#F3F0E8` | about + contact |
 
-After About, a commit-history section shows the last year of GitHub contributions as a honeycomb, one hex per day, plus every public commit from the year (click a day to filter).
+After About, a commit-history section shows the last year of GitHub contributions as a honeycomb, one hex per day, with totals and the best streak.
 
 ## Run it locally
 

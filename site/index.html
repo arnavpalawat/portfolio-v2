@@ -73,6 +73,11 @@
 
   @media (max-width: 599px) {
     .top { flex-direction: column; align-items: flex-start; }
+    #trading { padding-top: calc(var(--pad) + 112px); padding-bottom: calc(var(--pad) + 40px); }
+    .algos { margin-top: 14px; }
+    .algos a { padding: 10px 0; gap: 2px 12px; }
+    .algo-desc { font-size: 14px; line-height: 1.35; }
+    .algo-tag { display: none; }
     .mark { font-size: 22px; }
     .pill { font-size: 14px; }
     .pill a { padding: 7px 10px; }
@@ -93,7 +98,7 @@
      The tour script owns any pinned/zoom behaviour via html.tour-on. */
   .chapter, .core {
     min-height: 80vh; min-height: 80svh;
-    display: flex; align-items: center;
+    display: flex; align-items: center; align-items: safe center; /* tall content starts at the top, never under the header */
     padding: calc(var(--pad) + 96px) var(--pad) calc(var(--pad) + 48px);
     background: var(--c); color: var(--ink);
   }
@@ -114,7 +119,7 @@
     border-bottom: 2px solid color-mix(in srgb, currentColor 22%, transparent); transition: padding .25s ease; }
   .algos a:hover, .algos a:focus-visible { padding-left: 10px; }
   .algo-name { font-family: "Doto", ui-monospace, monospace; font-weight: 900; font-size: clamp(17px, 2vw, 22px); overflow-wrap: anywhere; }
-  .algo-tag { font-size: 13px; font-weight: 500; opacity: .65; align-self: center; white-space: nowrap; }
+  .algo-tag { grid-row: 1; grid-column: 2; font-size: 13px; font-weight: 500; opacity: .65; align-self: center; white-space: nowrap; }
   .algo-desc { grid-column: 1 / -1; font-size: 15px; line-height: 1.4; font-weight: 500; opacity: .85; }
   .core { --c: #F3F0E8; --ink: #0D0F14; }
   .core h3 { margin: 40px 0 0; font-size: 15px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
@@ -143,33 +148,7 @@
   .hm-readout { margin: 0; min-height: 1.4em; }
   .hm-legend { margin: 0; display: flex; align-items: center; gap: 8px; opacity: .7; }
   .hm-legend svg { width: 92px; height: 16px; }
-  .log-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-top: 44px; }
-  .log-head h3 { margin: 0; }
-  .log-tools { margin: 0; font-size: 14px; font-weight: 500; opacity: .75; display: flex; align-items: baseline; gap: 12px; }
-  .log-tools button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .log { margin-top: 14px; max-height: min(560px, 70vh); overflow-y: auto; overscroll-behavior: contain;
-    border-top: 2px solid #0D0F1422; border-bottom: 2px solid #0D0F1422; scrollbar-width: thin; }
-  .log:focus-visible { outline: 2px solid #0D0F14; outline-offset: 4px; }
-  .log h4 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 0 8px; background: var(--cream);
-    font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
-  .log ol { list-style: none; margin: 0; padding: 0; }
-  .log li { display: grid; grid-template-columns: 4.2em minmax(0, 13em) minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px;
-    padding: 9px 0; border-top: 1px solid #0D0F1414; font-size: 15px; font-weight: 500; }
-  .log li.is-hit { background: linear-gradient(90deg, #1E7A4F22, transparent 70%); }
-  .log time { font-variant-numeric: tabular-nums; opacity: .6; }
-  .log .repo { display: flex; align-items: baseline; gap: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: inherit; text-decoration: none; }
-  .log .repo::before { content: ""; flex: none; width: 9px; height: 10px; background: var(--rc);
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transform: translateY(1px); }
-  .log .msg { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
-  .log .msg:hover, .log .msg:focus-visible, .log .repo:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .log code { font: 900 13px "Doto", ui-monospace, monospace; opacity: .5; }
-  .log .empty { padding: 18px 0; opacity: .7; }
-  .hm .day.has-log { cursor: pointer; }
   .commits-note { margin: 28px 0 0; font-size: 13px; opacity: .6; }
-  @media (max-width: 599px) {
-    .log li { grid-template-columns: 3.6em minmax(0, 1fr) auto; }
-    .log .msg { grid-column: 2 / -1; grid-row: 2; }
-  }
 </style>
 <link rel="stylesheet" href="tour.css">
 </head>
@@ -265,6 +244,7 @@
       <h2 id="trading-h">Trading algorithms</h2>
       <p class="meta">personal projects · github</p>
       <ul class="algos">
+        <li><a href="https://github.com/arnavpalawat/Liquidity-Inducement-Theorem" target="_blank" rel="noopener"><span class="algo-name">Liquidity-Inducement-Theorem<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Turns the LIT method into exact rules and tests each of its claims on forex and futures against simple baselines.</span><span class="algo-tag">python · 2026</span></a></li>
         <li><a href="https://github.com/arnavpalawat/arbitrator" target="_blank" rel="noopener"><span class="algo-name">arbitrator<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Finds the same event priced differently on Kalshi and Polymarket, and sizes the hedge.</span><span class="algo-tag">python · 2026</span></a></li>
         <li><a href="https://github.com/arnavpalawat/paired-commodities-backtest" target="_blank" rel="noopener"><span class="algo-name">paired-commodities-backtest<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Options-spread pairs trade on gold/silver and WTI/Brent, backtested over 18 years. It doesn't work, and the write-up shows why.</span><span class="algo-tag">python · 2026</span></a></li>
         <li><a href="https://github.com/arnavpalawat/BOPM_Options_ARIMA" target="_blank" rel="noopener"><span class="algo-name">BOPM_Options_ARIMA<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Binomial option pricing with an ARIMA forecast for the next move, plus the hedge ratio.</span><span class="algo-tag">python · 2024</span></a></li>
@@ -307,14 +287,9 @@
         <p class="hm-readout" id="hm-readout" aria-live="polite">Hover a day to see its count.</p>
         <p class="hm-legend" aria-hidden="true">less <svg viewBox="0 0 92 16" id="hm-legend"></svg> more</p>
       </div>
-      <div class="log-head">
-        <h3 id="log-h">Every commit this year</h3>
-        <p class="log-tools"><span id="log-count"></span> <button type="button" id="log-all" hidden>Show all</button></p>
-      </div>
-      <div class="log" id="log" tabindex="0" role="region" aria-labelledby="log-h"></div>
       <p class="commits-note" id="commits-note"></p>
     </div>
-    <script type="application/json" id="commits-data">{"user":"arnavpalawat","updated":"2026-12-08","start":"2025-12-07","counts":[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,1,0,1,1,0,0,0,2,0,0,0,1,1,20,1,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,3,0,0,0,3,0,0,0,0,0,0,0,2,0,2,0,0,0,0,0,0,0,0,7,1,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0,2,2,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,17,0,0,1,1,0,1,44,5],"total":158,"commits":83,"log":[["2026-12-08","portfolio-v2","Add commit history section with a hex contribution calendar","8917a94"],["2026-12-07","portfolio-v2","Update contact email and Cumulus metric","1b85322"],["2026-12-07","portfolio-v2","Drop the number from the hex icon","6a450d6"],["2026-12-07","portfolio-v2","Use the Catan hex icon next to the wordmark","1fbb7b4"],["2026-12-07","portfolio-v2","Add Catan-style hex favicon","c22d0e6"],["2026-12-07","portfolio-v2","Remove research skills and early mockup brief","ee2affa"],["2026-12-07","portfolio-v2","Rewrite README to describe the portfolio site","ab842ea"],["2026-12-07","portfolio-v2","v6.1: real trading algos, lowercase names, updated copy","9a23987"],["2026-12-07","portfolio-v2","v6: scroll camera tour through six sectors into the About core","cf92c19"],["2026-12-07","portfolio-v2","Add plan for the scroll-driven hex camera tour","c3b634f"],["2026-12-07","portfolio-v2","Migrate cover from Figma to an HTML page with an aesthetic hover field","99cffa5"],["2026-12-07","portfolio-v2","Figma v4: massive bleeding hex board with hover-reveal sectors","df56c30"],["2026-12-07","portfolio-v2","Figma v3: animated hexagon board cover","cf003b0"],["2026-12-07","portfolio-v2","Figma v2: minimal scroll-story cover with color-cycling orb","194d09a"],["2026-12-07","portfolio-v2","Figma v1: editorial ledger cover mockup brief","ec8f45a"],["2026-12-07","arbitrator","Merge pull request #1 from arnavpalawat/arb-finder","985a33d"],["2026-12-07","arbitrator","Fix lint issues across generated files","94733eb"],["2026-12-07","arbitrator","Add sports betting hedge backtester","228d652"],["2026-12-07","arbitrator","Initial commit","77e6a25"],["2026-12-07","paired-commodities-backtest","close out","20786c0"],["2026-12-07","portfolio-v2","Add experience-based color scheme (tokens + preview)","9963ab7"],["2026-12-07","paired-commodities-backtest","Switch to WTI/Brent crude oil pair, fix cost bug, document strategy failure","6f30b31"],["2026-12-07","paired-commodities-backtest","Fix annualized return calculation for negative total returns","2211640"],["2026-12-07","paired-commodities-backtest","Step 9: HTML report generation and run_all entry point","3affd6b"],["2026-12-07","paired-commodities-backtest","Step 8: cost model and walk-forward validation","d7648f0"],["2026-12-07","paired-commodities-backtest","Step 7: five strategy variants with common interface","c2cedac"],["2026-12-07","paired-commodities-backtest","Step 6: silver-only vertical spread strategy","e10d864"],["2026-12-07","paired-commodities-backtest","Step 5: Black-Scholes option pricing, Greeks, and volatility sourcing","539dd3e"],["2026-12-07","paired-commodities-backtest","Step 4: classic Bamberger ETF pairs backtest","bd9ddfd"],["2026-12-07","paired-commodities-backtest","Step 3: fair-value regression and ratio methods across multiple lookbacks","1911ac8"],["2026-12-07","paired-commodities-backtest","Step 2: rolling hedge ratio, z-score, cointegration, and half-life","aefeb6f"],["2026-12-07","paired-commodities-backtest","Step 1: download and cache GLD, SLV, and T-bill data","413754b"],["2026-12-07","paired-commodities-backtest","Step 0: scaffold repo structure, config, and strategy evaluation doc","1e2df25"],["2026-12-07","paired-commodities-backtest","Initial commit","9a8cb73"],["2026-11-18","neetcode-submissions","Add: buy-and-sell-crypto - submission-1","67e46f7"],["2026-11-18","neetcode-submissions","Add: buy-and-sell-crypto - submission-0","24e5376"],["2026-11-14","restock-princeton-hackprinceton","Hardware: uploader module, upload tests, gitignore for grabs/recordings","eff0975"],["2026-11-14","restock-princeton-hackprinceton","init hardware","60d4729"],["2026-11-05","neetcode-submissions","Add: daily-temperatures - submission-1","0f844a5"],["2026-11-04","neetcode-submissions","Add: evaluate-reverse-polish-notation - submission-4","4892f1f"],["2026-11-03","neetcode-submissions","Add: minimum-stack - submission-3","af471b1"],["2026-11-03","neetcode-submissions","Add: validate-parentheses - submission-2","c9c7af4"],["2026-10-14","neetcode-submissions","Add: max-water-container - submission-2","1f3fd87"],["2026-10-13","neetcode-submissions","Add: three-integer-sum - submission-2","9ac28d5"],["2026-10-13","neetcode-submissions","Add: two-integer-sum-ii - submission-5","9425654"],["2026-10-13","neetcode-submissions","Add: is-palindrome - submission-2","be29091"],["2026-10-13","neetcode-submissions","Add: is-palindrome - submission-0","d565704"],["2026-10-04","neetcode-submissions","Add: valid-sudoku - submission-0","01e19ca"],["2026-10-04","neetcode-submissions","Add: products-of-array-discluding-self - submission-2","7770941"],["2026-10-02","neetcode-submissions","Add: top-k-elements-in-list - submission-1","f1dc8fb"],["2026-10-02","neetcode-submissions","Add: anagram-groups - submission-0","c04c5f5"],["2026-09-24","neetcode-submissions","Add: two-integer-sum - submission-1","3889a66"],["2026-09-24","neetcode-submissions","Add: is-anagram - submission-1","e679b23"],["2026-09-24","neetcode-submissions","Add: duplicate-integer - submission-2","f83d3ef"],["2026-09-20","instinct","complete","a44f793"],["2026-09-20","instinct","Increase workflow timeout to 30m, limit content fetch to top 50 articles","23e4837"],["2026-09-20","instinct","Add Top Stories grid, Politics section, richer content, fix deploy","f01dc7e"],["2026-09-19","instinct","ui changes","05f569a"],["2026-09-19","instinct","Fix news collector bug + redesign UI as newspaper-style site","af27a25"],["2026-09-19","instinct","Set base_url to GitHub Pages domain","1243854"],["2026-09-19","instinct","Add daily workflow using GitHub Secrets","c9ee3e8"],["2026-09-19","instinct","init","f0b033b"],["2026-08-12","neetcode-submissions","Bulk sync: 2 submissions","59e0749"],["2026-08-12","neetcode-submissions","Initialize NeetCode solutions repository","d1d53b7"],["2026-02-05","clairvoyant","packaged","a85a646"],["2026-02-04","clairvoyant-web","Add Supabase waitlist integration and update footer logo","211cdd6"],["2026-02-04","clairvoyant-web","Update logo","77086be"],["2026-02-04","clairvoyant-web","Use logo.png as navigation logo","e0a4429"],["2026-02-04","clairvoyant","mvp","bc11071"],["2026-02-04","clairvoyant","init","6575d03"],["2026-02-04","clairvoyant","Initial commit: Clairvoyant macOS menubar app","fdba1cc"],["2026-02-04","clairvoyant-web","Remove PLAN.md","2587096"],["2026-02-04","clairvoyant-web","Add comprehensive README","8e2502b"],["2026-02-04","clairvoyant-web","Add nav hover aura, waitlist click highlight, increase footer divider spacing","788929a"],["2026-02-04","clairvoyant-web","config","3e3e163"],["2026-02-04","clairvoyant-web","Update next.config.ts for Vercel deployment","bcb78cc"],["2026-02-04","clairvoyant-web","Add vercel.json configuration","28e26ab"],["2026-02-04","clairvoyant-web","Fix footer divider, add more particles, remove waitlist numbers","52c6d24"],["2026-02-04","clairvoyant-web","vercel ready","abb0b02"],["2026-02-04","clairvoyant-web","init landing","8fc4dec"],["2026-02-04","clairvoyant-web","Add planning docs, remove placeholder folder","daf3875"],["2026-02-04","clairvoyant-web","Add clairvoyant-web folder","258099e"]]}</script>
+    <script type="application/json" id="commits-data">{"user":"arnavpalawat","updated":"2026-12-08","start":"2025-12-07","counts":[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,1,0,1,1,0,0,0,2,0,0,0,1,1,20,1,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,3,0,0,0,3,0,0,0,0,0,0,0,2,0,2,0,0,0,0,0,0,0,0,7,1,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0,2,2,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,24,3,0,3,1,2,2,48,62],"total":234,"commits":105}</script>
   </section>
 </main>
 
@@ -682,55 +657,6 @@
   const lg = document.getElementById('hm-legend');
   [0, 1, 2, 3, 4].forEach(l => mk('polygon', { points: hexPts(9 + l * 18.5, 8, 8), fill: fillFor(l), 'fill-opacity': opFor(l) }, lg));
 
-  // Every public commit, newest first, grouped by month. Clicking a day filters to it.
-  const PAL = ['#2B5BFF', '#1E7A4F', '#6A3DF0', '#F2B705', '#9ED13B', '#FF4F8B'];
-  const log = D.log || [], repoColor = {};
-  log.forEach(c => { if (!(c[1] in repoColor)) repoColor[c[1]] = PAL[Object.keys(repoColor).length % 6]; });
-  const byDay = {};
-  log.forEach(c => { (byDay[c[0]] = byDay[c[0]] || []).push(c); });
-  const logEl = document.getElementById('log'), countEl = document.getElementById('log-count'), allBtn = document.getElementById('log-all');
-  const gh = `https://github.com/${D.user}/`;
-  const li = ([date, repo, msg, sha]) => {
-    const d = new Date(date + 'T00:00:00Z'), item = document.createElement('li');
-    const t = document.createElement('time'); t.dateTime = date; t.textContent = fmt(d, { month: 'short', day: 'numeric' });
-    const r = document.createElement('a'); r.className = 'repo'; r.href = gh + encodeURIComponent(repo); r.textContent = repo; r.style.setProperty('--rc', repoColor[repo]);
-    const m = document.createElement('a'); m.className = 'msg'; m.href = gh + encodeURIComponent(repo) + '/commit/' + sha; m.textContent = msg;
-    const h = document.createElement('code'); h.textContent = sha;
-    item.append(t, r, m, h); return item;
-  };
-  const showLog = (rows, label) => {
-    logEl.textContent = '';
-    if (!rows.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No public commits that day.'; logEl.append(p); }
-    let month = '', ol = null;
-    rows.forEach(c => {
-      const m = c[0].slice(0, 7);
-      if (m !== month) {
-        month = m;
-        const h = document.createElement('h4'); h.textContent = fmt(new Date(m + '-01T00:00:00Z'), { month: 'long', year: 'numeric' });
-        ol = document.createElement('ol'); logEl.append(h, ol);
-      }
-      ol.append(li(c));
-    });
-    countEl.textContent = label;
-    logEl.scrollTop = 0;
-  };
-  const showAll = () => {
-    cells.forEach(c => c.classList.remove('is-on'));
-    allBtn.hidden = true;
-    showLog(log, `${log.length} public commits in ${Object.keys(repoColor).length} repos`);
-  };
-  showAll();
-  allBtn.addEventListener('click', showAll);
-  cells.forEach((c, i) => {
-    const key = days[i].d.toISOString().slice(0, 10);
-    if (byDay[key]) c.classList.add('has-log');
-    c.addEventListener('click', () => {
-      cells.forEach(x => x.classList.remove('is-on')); c.classList.add('is-on');
-      const rows = byDay[key] || [];
-      showLog(rows, `${rows.length || 'No'} public commit${rows.length === 1 ? '' : 's'} on ${fmt(days[i].d, { month: 'short', day: 'numeric' })}`);
-      allBtn.hidden = false;
-    });
-  });
   document.getElementById('commits-note').textContent =
     `Updated ${fmt(new Date(D.updated + 'T00:00:00Z'), { month: 'short', day: 'numeric', year: 'numeric' })}. Private work shows as counts only.`;
 
