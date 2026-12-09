@@ -26,6 +26,14 @@ python3 -m http.server 8765 --directory site
 
 Then open http://localhost:8765. Links like `#trading` or `#about` jump straight to a chapter.
 
+## Deploy
+
+Live at https://arnavpalawat.pages.dev, on Cloudflare Pages (project `arnavpalawat`). To publish a new version, from the repo root:
+
+```bash
+npx wrangler@4 pages deploy site --project-name arnavpalawat --branch main
+```
+
 ## Files
 
 - `site/index.html`: the cover (hex board, intro animation, cursor hover field) and the chapter content.
