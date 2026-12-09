@@ -589,12 +589,15 @@
 })();
 </script>
 <script>
-/* Commit history: draws the GitHub contribution calendar as a honeycomb (flat-top hexes,
-   one column per week) from the JSON block that scripts/update-commits.py writes. */
+/* Commit history: the GitHub contribution calendar as a honeycomb (flat-top hexes, one column
+   per week). It draws the snapshot that scripts/update-commits.py saves in the page at once, then
+   asks GitHub for live numbers and redraws. Where outside requests are blocked or fail, the
+   snapshot stays. */
 (() => {
   const el = document.getElementById('commits-data');
-  let D; try { D = JSON.parse(el.textContent); } catch { return; }
-  if (!D || !D.counts || !D.counts.length) return;
+  let snap; try { snap = JSON.parse(el.textContent); } catch { snap = null; }
+  const svg = document.getElementById('hm');
+  if (!svg) return;
   const NS = 'http://www.w3.org/2000/svg';
   const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.append(n); return n; };
   const GREEN = '#1E7A4F', INK = '#0D0F14';
@@ -604,78 +607,115 @@
   const hexPts = (cx, cy, r) => Array.from({ length: 6 }, (_, k) => {
     const a = Math.PI / 3 * k; return (cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2);
   }).join(' ');
-
-  const start = new Date(D.start + 'T00:00:00Z');
-  const days = D.counts.map((n, i) => {
-    const d = new Date(start.getTime() + i * 864e5);
-    return { n, d, dow: d.getUTCDay() };
-  });
-  // Weeks start on Sunday, like GitHub's calendar
-  const off = days[0].dow;
-  days.forEach((x, i) => { x.w = Math.floor((i + off) / 7); });
-
-  // Stats
-  let best = 0, run = 0, cur = 0, active = 0, peak = days[0];
-  days.forEach(x => { if (x.n) { active++; run++; best = Math.max(best, run); } else run = 0; if (x.n > peak.n) peak = x; });
-  for (let i = days.length - 1; i >= 0 && days[i].n; i--) cur++;
   const fmt = (d, o) => d.toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o));
-  const stats = [[D.total, 'contributions'], [D.commits, 'commits'], [active, 'active days'], [best, 'day best streak']];
   const dl = document.getElementById('commit-stats');
-  dl.innerHTML = stats.map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-
-  // Honeycomb
-  const R = 10, DX = R * 1.5, DY = R * Math.sqrt(3), TOP = 22, LEFT = 30;
-  const weeks = days[days.length - 1].w + 1;
-  const W = LEFT + (weeks - 1) * DX + R * 2 + 4, H = TOP + 7 * DY + DY / 2 + 4;
-  const svg = document.getElementById('hm');
-  svg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${H.toFixed(1)}`);
-  const pos = x => ({ cx: LEFT + R + x.w * DX, cy: TOP + DY / 2 + x.dow * DY + (x.w % 2 ? DY / 2 : 0) });
-  ['Mon', 'Wed', 'Fri'].forEach((t, j) => mk('text', { x: 0, y: TOP + DY / 2 + (1 + 2 * j) * DY + 4 }, svg).textContent = t);
-  let lastM = -1;
-  days.forEach(x => {
-    if (x.d.getUTCDate() <= 7 && x.dow === 0 && x.d.getUTCMonth() !== lastM) {
-      lastM = x.d.getUTCMonth();
-      mk('text', { x: LEFT + x.w * DX, y: 12 }, svg).textContent = fmt(x.d, { month: 'short' });
-    }
-  });
-  const g = mk('g', {}, svg);
   const readout = document.getElementById('hm-readout');
-  const say = x => {
-    const what = x.n === 0 ? 'No contributions' : x.n === 1 ? '1 contribution' : x.n + ' contributions';
-    return `${what} on ${fmt(x.d, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}`;
-  };
-  const cells = days.map(x => {
-    const { cx, cy } = pos(x), l = level(x.n);
-    const c = mk('polygon', { class: 'day', points: hexPts(cx, cy, R * 0.9), fill: fillFor(l), 'fill-opacity': opFor(l) }, g);
-    mk('title', {}, c).textContent = say(x);
-    c.addEventListener('pointerenter', () => { readout.textContent = say(x); });
-    return c;
-  });
-  svg.addEventListener('pointerleave', () => { readout.textContent = `Busiest day: ${say(peak)}.`; });
-  readout.textContent = `Busiest day: ${say(peak)}.`;
+  const note = document.getElementById('commits-note');
+  const sc = document.getElementById('hm-scroll');
+  const desc = svg.querySelector('desc');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cells = [], days = [], played = false, peak = null;
 
   const lg = document.getElementById('hm-legend');
   [0, 1, 2, 3, 4].forEach(l => mk('polygon', { points: hexPts(9 + l * 18.5, 8, 8), fill: fillFor(l), 'fill-opacity': opFor(l) }, lg));
 
-  document.getElementById('commits-note').textContent =
-    `Updated ${fmt(new Date(D.updated + 'T00:00:00Z'), { month: 'short', day: 'numeric', year: 'numeric' })}. Private work shows as counts only.`;
+  const say = x => {
+    const what = x.n === 0 ? 'No contributions' : x.n === 1 ? '1 contribution' : x.n + ' contributions';
+    return `${what} on ${fmt(x.d, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}`;
+  };
 
-  // Start the scroller at the most recent weeks on narrow screens
-  const sc = document.getElementById('hm-scroll');
-  requestAnimationFrame(() => { sc.scrollLeft = sc.scrollWidth; });
+  // D = { start: 'YYYY-MM-DD', counts: [per day], total, commits }
+  function draw(D, noteText) {
+    const start = new Date(D.start + 'T00:00:00Z');
+    days = D.counts.map((n, i) => { const d = new Date(start.getTime() + i * 864e5); return { n, d, dow: d.getUTCDay() }; });
+    const off = days[0].dow; // weeks start on Sunday, like GitHub's calendar
+    days.forEach((x, i) => { x.w = Math.floor((i + off) / 7); });
+
+    let best = 0, run = 0, active = 0; peak = days[0];
+    days.forEach(x => { if (x.n) { active++; run++; best = Math.max(best, run); } else run = 0; if (x.n > peak.n) peak = x; });
+    const stats = [[D.total, 'contributions'], [D.commits, 'commits'], [active, 'active days'], [best, 'day best streak']];
+    dl.textContent = '';
+    stats.forEach(([v, k]) => {
+      const box = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v == null ? '–' : String(v); box.append(dt, dd); dl.append(box);
+    });
+
+    const R = 10, DX = R * 1.5, DY = R * Math.sqrt(3), TOP = 22, LEFT = 30;
+    const weeks = days[days.length - 1].w + 1;
+    const W = LEFT + (weeks - 1) * DX + R * 2 + 4, H = TOP + 7 * DY + DY / 2 + 4;
+    svg.replaceChildren(desc);
+    svg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${H.toFixed(1)}`);
+    const pos = x => ({ cx: LEFT + R + x.w * DX, cy: TOP + DY / 2 + x.dow * DY + (x.w % 2 ? DY / 2 : 0) });
+    ['Mon', 'Wed', 'Fri'].forEach((t, j) => mk('text', { x: 0, y: TOP + DY / 2 + (1 + 2 * j) * DY + 4 }, svg).textContent = t);
+    let lastM = -1;
+    days.forEach(x => {
+      if (x.d.getUTCDate() <= 7 && x.dow === 0 && x.d.getUTCMonth() !== lastM) {
+        lastM = x.d.getUTCMonth();
+        mk('text', { x: LEFT + x.w * DX, y: 12 }, svg).textContent = fmt(x.d, { month: 'short' });
+      }
+    });
+    const g = mk('g', {}, svg);
+    cells = days.map(x => {
+      const { cx, cy } = pos(x), l = level(x.n);
+      const c = mk('polygon', { class: 'day', points: hexPts(cx, cy, R * 0.9), fill: fillFor(l), 'fill-opacity': opFor(l) }, g);
+      mk('title', {}, c).textContent = say(x);
+      c.addEventListener('pointerenter', () => { readout.textContent = say(x); });
+      if (!played && !reduce && 'IntersectionObserver' in window) c.style.opacity = 0;
+      return c;
+    });
+    readout.textContent = `Busiest day: ${say(peak)}.`;
+    note.textContent = noteText;
+    requestAnimationFrame(() => { sc.scrollLeft = sc.scrollWidth; });
+  }
+  svg.addEventListener('pointerleave', () => { if (peak) readout.textContent = `Busiest day: ${say(peak)}.`; });
 
   // Cells ripple in, oldest week first, the first time the calendar is seen
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  cells.forEach(c => c.style.opacity = 0);
-  const io = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting)) return;
-    io.disconnect();
-    cells.forEach((c, i) => c.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }],
-      { duration: 380, delay: days[i].w * 14 + days[i].dow * 10, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })
-      .finished.then(() => { c.style.opacity = ''; }, () => {}));
-    cells.forEach(c => c.style.opacity = '');
-  }, { threshold: 0.25 });
-  io.observe(svg);
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect(); played = true;
+      cells.forEach((c, i) => c.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }],
+        { duration: 380, delay: days[i].w * 14 + days[i].dow * 10, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+      cells.forEach(c => c.style.opacity = '');
+    }, { threshold: 0.25 });
+    io.observe(svg);
+  } else played = true;
+
+  const snapNote = D => `Snapshot from ${fmt(new Date(D.updated + 'T00:00:00Z'), { month: 'short', day: 'numeric', year: 'numeric' })}. Private work shows as counts only.`;
+  if (snap && snap.counts && snap.counts.length) draw(snap, snapNote(snap));
+  else note.textContent = 'Loading from GitHub…';
+
+  // Live: daily counts from the public contributions calendar, commit count from GitHub search.
+  // Cached for 10 minutes per visitor, since GitHub allows few unauthenticated searches.
+  const user = (snap && snap.user) || 'arnavpalawat';
+  const KEY = 'commits-live-v1', TTL = 10 * 60 * 1000;
+  const live = D => draw(D, `Live from GitHub, loaded ${new Date(D.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}. Private work shows as counts only.`);
+  let cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { cached = null; }
+  if (cached && Date.now() - cached.at < TTL && cached.counts && cached.counts.length) { live(cached); return; }
+
+  const withTimeout = (url, opts) => {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+    return fetch(url, Object.assign({ signal: ac.signal }, opts)).finally(() => clearTimeout(t));
+  };
+  const since = new Date(Date.now() - 365 * 864e5);
+  const sinceStr = `${since.getFullYear()}-${String(since.getMonth() + 1).padStart(2, '0')}-${String(since.getDate()).padStart(2, '0')}`;
+  Promise.allSettled([
+    withTimeout(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(user)}?y=last`).then(r => r.ok ? r.json() : Promise.reject(r.status)),
+    withTimeout(`https://api.github.com/search/commits?q=${encodeURIComponent(`author:${user} committer-date:>=${sinceStr}`)}&per_page=1`,
+      { headers: { Accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : Promise.reject(r.status)),
+  ]).then(([cal, srch]) => {
+    if (cal.status !== 'fulfilled') return; // keep the snapshot
+    const list = (cal.value.contributions || []).filter(c => c && /^\d{4}-\d{2}-\d{2}$/.test(c.date))
+      .sort((a, b) => a.date < b.date ? -1 : 1);
+    if (!list.length) return;
+    const counts = list.map(c => Math.max(0, Number(c.count) || 0));
+    const total = Number(cal.value.total && cal.value.total.lastYear);
+    const commits = srch.status === 'fulfilled' && Number.isFinite(srch.value.total_count) ? srch.value.total_count : (snap ? snap.commits : null);
+    const D = { start: list[0].date, counts, total: Number.isFinite(total) ? total : counts.reduce((a, b) => a + b, 0), commits, at: Date.now() };
+    try { sessionStorage.setItem(KEY, JSON.stringify(D)); } catch { /* storage off */ }
+    live(D);
+  });
 })();
 </script>
 <script src="tour.js"></script>
