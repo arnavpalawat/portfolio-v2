@@ -1,0 +1,20 @@
+// Cloudflare Worker that serves palawat.us: static files from ./site, no server code.
+// Deploy from the repo root with: npx wrangler@4 deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-v2",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./site"
+  },
+  "routes": [
+    { "pattern": "palawat.us", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "persist": true, "invocation_logs": true }
+  }
+}

@@ -28,10 +28,10 @@ Then open http://localhost:8765. Links like `#trading` or `#about` jump straight
 
 ## Deploy
 
-Live at https://arnavpalawat.pages.dev, on Cloudflare Pages (project `arnavpalawat`). To publish a new version, from the repo root:
+Live at https://palawat.us, served by the Cloudflare Worker `portfolio-v2` (static files from `site/`, set up in `wrangler.jsonc`). To publish a new version, from the repo root:
 
 ```bash
-npx wrangler@4 pages deploy site --project-name arnavpalawat --branch main
+npx wrangler@4 deploy
 ```
 
 ## Files
