@@ -4,6 +4,7 @@
 
 const USER = 'arnavpalawat'; // fixed: this endpoint is not a proxy for other accounts
 const EDGE_TTL = 120;        // seconds the edge keeps a copy; GitHub sees ~1 request per 2 min per colo
+const CACHE_CONTROL = `public, max-age=60, s-maxage=${EDGE_TTL}`;
 
 export default {
   async fetch(request, env, ctx) {
@@ -20,7 +21,11 @@ async function contributions(request, ctx) {
   const cache = caches.default;
   const key = new Request(new URL('/api/contributions', request.url).toString(), { method: 'GET' });
   const hit = await cache.match(key);
-  if (hit) return hit;
+  if (hit) { // the cache rewrites Cache-Control to the zone's browser TTL (hours): put ours back
+    const res = new Response(hit.body, hit);
+    res.headers.set('Cache-Control', CACHE_CONTROL);
+    return res;
+  }
 
   const ua = { 'User-Agent': 'palawat.us commit graph' };
   const [cal, srch] = await Promise.allSettled([
@@ -33,7 +38,7 @@ async function contributions(request, ctx) {
   if (!parsed) return json({ error: 'github unavailable' }, 502, 0);
 
   const commits = srch.status === 'fulfilled' && Number.isFinite(srch.value.total_count) ? srch.value.total_count : null;
-  const res = json({ ...parsed, commits, at: Date.now() }, 200, EDGE_TTL);
+  const res = json({ ...parsed, commits, at: Date.now() }, 200, true);
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
@@ -68,7 +73,7 @@ function json(body, status, ttl) {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': ttl ? `public, max-age=60, s-maxage=${ttl}` : 'no-store',
+      'Cache-Control': ttl ? CACHE_CONTROL : 'no-store',
       'Access-Control-Allow-Origin': '*',
     },
   });
