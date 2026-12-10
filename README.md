@@ -14,7 +14,7 @@ A single-page portfolio built around a hexagon board. Each colour on the board i
 | Pink `#FF4F8B` | off the clock |
 | Cream `#F3F0E8` | about + contact |
 
-After About, a commit-history section shows the last year of GitHub contributions as a honeycomb, one hex per day, with totals and the best streak. It loads live from GitHub when the page opens (daily counts from the public contributions calendar via github-contributions-api.jogruber.de, the commit count from GitHub search), caches that for 10 minutes, and falls back to the snapshot saved in the page if those requests fail.
+After About, a commit-history section shows the last year of GitHub contributions as a honeycomb, one hex per day, with totals and the best streak. It loads live from GitHub and re-checks every 2 minutes while the tab is open. On palawat.us the Worker (`worker/index.js`) reads GitHub's own contribution calendar at `/api/contributions` and caches it at the edge for 2 minutes; the commit count comes from GitHub search. Anywhere else (a local file, the claude.ai preview) the page falls back to github-contributions-api.jogruber.de, which can lag by a few hours, and if that fails too it shows the snapshot saved in the page.
 
 ## Run it locally
 
@@ -28,7 +28,7 @@ Then open http://localhost:8765. Links like `#trading` or `#about` jump straight
 
 ## Deploy
 
-Live at https://palawat.us, served by the Cloudflare Worker `portfolio-v2` (static files from `site/`, set up in `wrangler.jsonc`). To publish a new version, from the repo root:
+Live at https://palawat.us, served by the Cloudflare Worker `portfolio-v2` (static files from `site/` plus `worker/index.js` for `/api/contributions`, set up in `wrangler.jsonc`). To publish a new version, from the repo root:
 
 ```bash
 npx wrangler@4 deploy
