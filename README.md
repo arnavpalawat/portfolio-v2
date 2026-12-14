@@ -9,7 +9,7 @@ A single-page portfolio built around a hexagon board. Each colour on the board i
 | Blue `#2B5BFF` | cumulus labs |
 | Green `#1E7A4F` | third & jefferson |
 | Violet `#6A3DF0` | headon |
-| Gold `#F2B705` | hackprinceton |
+| Gold `#F2B705` | hackathons |
 | Lime `#9ED13B` | trading algorithms |
 | Pink `#FF4F8B` | off the clock |
 | Cream `#F3F0E8` | about + contact |

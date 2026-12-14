@@ -115,7 +115,7 @@
   }
   .chapter .spark { display: block; margin-top: 28px; width: min(100%, 420px); height: auto; }
   .algos { list-style: none; margin: 22px 0 0; padding: 0; border-top: 2px solid color-mix(in srgb, currentColor 22%, transparent); }
-  .algos a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; color: inherit; text-decoration: none;
+  .algos a, .algos .algo-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; color: inherit; text-decoration: none;
     border-bottom: 2px solid color-mix(in srgb, currentColor 22%, transparent); transition: padding .25s ease; }
   .algos a:hover, .algos a:focus-visible { padding-left: 10px; }
   .algo-name { font-family: "Doto", ui-monospace, monospace; font-weight: 900; font-size: clamp(17px, 2vw, 22px); overflow-wrap: anywhere; }
@@ -170,7 +170,7 @@
     arnav palawat
   </h1>
   <nav class="pill rise" style="--d:.15s" aria-label="Primary">
-    <a href="#cumulus">Work</a><a href="#hackprinceton">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#cumulus">Work</a><a href="#hackathons">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -230,12 +230,14 @@
     </div>
   </section>
 
-  <section class="chapter" id="hackprinceton" data-sector="3" style="--c:#F2B705;--ink:#0D0F14" aria-labelledby="hackprinceton-h">
+  <section class="chapter" id="hackathons" data-sector="3" style="--c:#F2B705;--ink:#0D0F14" aria-labelledby="hackathons-h">
     <div class="chapter__body">
-      <h2 id="hackprinceton-h">hackprinceton</h2>
-      <p class="meta">1st peri · 2nd photon</p>
-      <p class="lede">Built Restock, a camera system that counts a restaurant's stock, and tested it live in a real kitchen.</p>
-      <p class="fig-num">1st place</p>
+      <h2 id="hackathons-h">hackathons</h2>
+      <p class="meta">built in a weekend</p>
+      <ul class="algos">
+        <li><a href="https://github.com/arnavpalawat/Legible" target="_blank" rel="noopener"><span class="algo-name">legible<span aria-hidden="true"> ↗</span></span><span class="algo-desc">Lighthouse for agentic commerce: measures how well people and AI agents can shop an online store, explains where each gets stuck, and fixes it.</span><span class="algo-tag">eeg/hack · 2026</span></a></li>
+        <li><div class="algo-row"><span class="algo-name">restock</span><span class="algo-desc">A camera system that counts a restaurant's stock, tested live in a real kitchen. 1st peri · 2nd photon.</span><span class="algo-tag">hackprinceton · 1st place</span></div></li>
+      </ul>
     </div>
   </section>
 
